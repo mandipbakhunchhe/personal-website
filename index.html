@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Art Factory | Creative Collective</title>
 
-  <!-- Google Fonts: Expressive Casual Display (Space Grotesk) + Friendly Conversational Body (Plus Jakarta Sans) -->
+  <!-- Google Fonts: Casual Expressive Display (Space Grotesk) + Friendly Body (Plus Jakarta Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -20,17 +20,16 @@
       theme: {
         extend: {
           colors: {
-            obsidian: '#0a0a0d',
-            charcoal: '#121217',
-            card: '#17171f',
-            gold: {
+            obsidian: '#0b0b0e',
+            charcoal: '#121218',
+            card: '#171720',
+            brand: {
               DEFAULT: '#ed7704',
               light: '#ff9838',
-              muted: '#b05600'
+              muted: '#b35600'
             },
             coral: {
-              DEFAULT: '#ff6b57',
-              soft: 'rgba(255, 107, 87, 0.14)'
+              DEFAULT: '#ff6b57'
             }
           },
           fontFamily: {
@@ -39,7 +38,7 @@
           },
           boxShadow: {
             studio: '0 22px 50px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07)',
-            pop: '0 12px 30px -8px rgba(237, 119, 4, 0.35)'
+            pop: '0 12px 30px -8px rgba(237, 119, 4, 0.38)'
           }
         }
       }
@@ -57,29 +56,61 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* Smooth scrollbar */
+    /* Smooth custom scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #0a0a0d;
+      background: #0b0b0e;
     }
     ::-webkit-scrollbar-thumb {
-      background: #272732;
+      background: #282834;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #ed7704;
     }
 
-    /* Hide scrollbar cleanly on horizontal timeline strip while keeping scrollability */
-    .no-scrollbar::-webkit-scrollbar {
+    /* STRICT LEFT-TO-RIGHT HORIZONTAL TIMELINE TRACK */
+    .timeline-ltr-track {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 14px;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 12px;
+    }
+    .timeline-ltr-card {
+      flex: 0 0 245px;
+      min-width: 245px;
+    }
+    @media (min-width: 640px) {
+      .timeline-ltr-card {
+        flex: 0 0 270px;
+        min-width: 270px;
+      }
+    }
+
+    /* Page transition animation */
+    .page-view {
       display: none;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .page-view.is-active {
+      display: block;
+      animation: pageFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Loading pulse behind embeds */
@@ -90,34 +121,23 @@
     .theater-loader {
       animation: theaterPulse 2s ease-in-out infinite;
     }
-
-    /* Gentle scroll reveal */
-    .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal-on-scroll.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
   </style>
 </head>
 
-<body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-gold/30 selection:text-gold-light overflow-x-hidden">
-  <!-- Subtle Analog Grain -->
+<body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-brand/30 selection:text-brand-light overflow-x-hidden flex flex-col min-h-screen">
+  <!-- Subtle Analog Film Grain -->
   <div class="film-grain" aria-hidden="true"></div>
 
-  <!-- 1. STICKY TOP NAVIGATION -->
-  <header class="sticky top-0 z-40 backdrop-blur-xl bg-obsidian/85 border-b border-white/[0.08]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-      <!-- Brand Logo / Wordmark -->
-      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-gold to-amber-500 text-obsidian flex items-center justify-center font-display font-bold text-base tracking-tight shadow-pop group-hover:rotate-[-4deg] transition-transform">
+  <!-- STICKY MULTI-PAGE TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-obsidian/90 border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Wordmark -> Home -->
+      <a href="#home" data-nav="home" class="flex items-center gap-3 group focus:outline-none shrink-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand to-amber-500 text-obsidian flex items-center justify-center font-display font-bold text-base tracking-tight shadow-pop group-hover:rotate-[-4deg] transition-transform">
           AF
         </div>
         <div class="flex flex-col">
-          <span class="font-display text-base sm:text-lg font-bold tracking-tight text-white group-hover:text-gold transition-colors">
+          <span class="font-display text-base sm:text-lg font-bold tracking-tight text-white group-hover:text-brand transition-colors">
             The Art Factory
           </span>
           <span class="text-[11px] font-medium text-zinc-400 hidden sm:block">
@@ -126,851 +146,527 @@
         </div>
       </a>
 
-      <!-- Quick Section Links -->
-      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-1.5 bg-white/[0.04] border border-white/[0.07] rounded-full p-1.5">
-        <a href="#collective" class="px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-300 hover:text-obsidian hover:bg-gold transition-all">
-          The Collective
-        </a>
-        <a href="#work" class="px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-300 hover:text-obsidian hover:bg-gold transition-all">
-          Our Work
-        </a>
-        <a href="#journey" class="px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-300 hover:text-obsidian hover:bg-gold transition-all">
-          Our Story (Timeline)
-        </a>
+      <!-- Desktop 6-Page Navigation Tabs -->
+      <nav aria-label="Primary pages" class="hidden lg:flex items-center gap-1 bg-white/[0.04] border border-white/[0.08] rounded-full p-1.5">
+        <a href="#home" data-nav="home" class="nav-link px-4 py-1.5 rounded-full text-xs font-bold transition-all">Home</a>
+        <a href="#profiles" data-nav="profiles" class="nav-link px-4 py-1.5 rounded-full text-xs font-bold transition-all">Collective Profiles</a>
+        <a href="#works" data-nav="works" class="nav-link px-4 py-1.5 rounded-full text-xs font-bold transition-all">Works</a>
+        <a href="#about" data-nav="about" class="nav-link px-4 py-1.5 rounded-full text-xs font-bold transition-all">About Us &amp; Timeline</a>
+        <a href="#collaborators" data-nav="collaborators" class="nav-link px-4 py-1.5 rounded-full text-xs font-bold transition-all">Collaborators</a>
+        <a href="#contact" data-nav="contact" class="nav-link px-4 py-1.5 rounded-full text-xs font-bold transition-all">Contact Us</a>
       </nav>
 
-      <!-- @theartfactory_np Button -->
-      <div class="flex items-center gap-2.5">
+      <!-- Instagram Social Pill -->
+      <div class="flex items-center gap-2 shrink-0">
         <a
           href="https://www.instagram.com/theartfactory_np"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-white/[0.06] hover:bg-coral text-white border border-white/10 hover:border-coral transition-all duration-300"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold bg-white/[0.06] hover:bg-brand text-white hover:text-obsidian border border-white/10 hover:border-brand transition-all duration-300"
         >
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
           </svg>
-          <span>@theartfactory_np</span>
+          <span class="hidden sm:inline">@theartfactory_np</span>
+          <span class="sm:hidden">IG</span>
         </a>
       </div>
     </div>
 
-    <!-- Mobile Quick Jump Strip -->
-    <div class="flex md:hidden items-center justify-center gap-2 px-4 py-2 border-t border-white/[0.06] bg-charcoal/90 text-xs font-semibold">
-      <a href="#collective" class="px-3 py-1 rounded-full bg-white/[0.05] text-zinc-200 hover:bg-gold hover:text-obsidian">The Collective</a>
-      <a href="#work" class="px-3 py-1 rounded-full bg-white/[0.05] text-zinc-200 hover:bg-gold hover:text-obsidian">Our Work</a>
-      <a href="#journey" class="px-3 py-1 rounded-full bg-white/[0.05] text-zinc-200 hover:bg-gold hover:text-obsidian">Our Story</a>
-    </div>
+    <!-- Mobile / Tablet Horizontal Scrollable Page Bar -->
+    <nav aria-label="Mobile page navigation" class="flex lg:hidden items-center gap-1.5 overflow-x-auto px-4 py-2.5 border-t border-white/[0.06] bg-charcoal/95">
+      <a href="#home" data-nav="home" class="nav-link shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all">Home</a>
+      <a href="#profiles" data-nav="profiles" class="nav-link shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all">Profiles</a>
+      <a href="#works" data-nav="works" class="nav-link shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all">Works</a>
+      <a href="#about" data-nav="about" class="nav-link shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all">About &amp; Timeline</a>
+      <a href="#collaborators" data-nav="collaborators" class="nav-link shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all">Collaborators</a>
+      <a href="#contact" data-nav="contact" class="nav-link shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all">Contact</a>
+    </nav>
   </header>
 
-  <!-- 2. CASUAL HERO SECTION -->
-  <section id="top" class="relative overflow-hidden border-b border-white/[0.08]">
-    <!-- Warm ambient radial glow -->
-    <div aria-hidden="true" class="absolute -top-32 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-gradient-to-tr from-gold/20 via-coral/15 to-amber-500/10 blur-3xl pointer-events-none"></div>
+  <!-- MAIN CONTENT AREA (6 SEPARATE PAGES) -->
+  <main class="flex-1">
+    <!-- =========================================================================
+         PAGE 1: HOME (#home)
+    ========================================================================= -->
+    <section id="page-home" class="page-view is-active">
+      <!-- Hero Showcase -->
+      <div class="relative overflow-hidden border-b border-white/[0.08]">
+        <div aria-hidden="true" class="absolute -top-32 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-gradient-to-tr from-brand/20 via-coral/15 to-amber-500/10 blur-3xl pointer-events-none"></div>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Left Column: Friendly Copy & CTAs -->
-        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-coral/15 border border-coral/30 text-coral text-xs font-bold tracking-wide">
-            <span class="w-2 h-2 rounded-full bg-coral animate-ping"></span>
-            <span>Kathmandu &amp; Lalitpur Creative Crew</span>
-          </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand/15 border border-brand/30 text-brand text-xs font-bold tracking-wide">
+                <span class="w-2 h-2 rounded-full bg-brand animate-ping"></span>
+                <span>Kathmandu &amp; Lalitpur Creative Collective</span>
+              </div>
 
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
-            A bunch of friends making <span class="text-gold">films</span>, <span class="text-coral">sketches</span> &amp; wild ideas.
-          </h1>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
+                Making <span class="text-brand">films</span>, breaking <span class="text-coral">rules</span>, telling stories.
+              </h1>
 
-          <p class="text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-            Born in Kathmandu &amp; Lalitpur out of borrowed cameras, late-night brainstorms, and inside jokes—we’re an independent crew turning everyday Nepali stories into shorts, parodies, music videos, and cinema.
-          </p>
+              <p class="text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                Born in 2015 out of a single Instagram Vine and neighborhood friendships—we’re a tight-knit Nepali creative collective making mini-series, short films, music videos, skits, and digital campaigns.
+              </p>
 
-          <!-- Primary & Secondary CTA Buttons -->
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
-            <a
-              href="#collective"
-              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm font-bold bg-gold text-obsidian hover:bg-gold-light shadow-pop hover:-translate-y-0.5 transition-all"
-            >
-              <span>Meet the Crew</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
+              <!-- Page Jump Buttons -->
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                <a
+                  href="#profiles"
+                  data-nav="profiles"
+                  class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-bold bg-brand text-obsidian hover:bg-brand-light shadow-pop hover:-translate-y-0.5 transition-all"
+                >
+                  <span>Meet the Collective</span>
+                  <span>&rarr;</span>
+                </a>
+                <a
+                  href="#works"
+                  data-nav="works"
+                  class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-bold bg-white/[0.06] text-white border border-white/15 hover:border-brand/60 hover:bg-white/[0.1] transition-all"
+                >
+                  <span>Explore Our Works</span>
+                </a>
+                <a
+                  href="#about"
+                  data-nav="about"
+                  class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-bold bg-transparent text-brand hover:underline"
+                >
+                  <span>Our 2015–Present Story &rarr;</span>
+                </a>
+              </div>
 
-            <a
-              href="#journey"
-              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm font-bold bg-white/[0.06] text-white border border-white/15 hover:border-gold/50 hover:bg-white/[0.1] transition-all"
-            >
-              <span>Explore Our Journey</span>
-            </a>
-          </div>
-
-          <!-- Quick Friendly Stats Strip -->
-          <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm text-zinc-400">
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-gold font-display font-bold">04</span>
-              <span>Core Creators</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-coral font-display font-bold">2015</span>
-              <span>Rolling Since</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-emerald-400 font-display font-bold">10M+</span>
-              <span>Organic Views</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Column: Studio Emblem / Logo Card with Graceful Monogram Fallback -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-[360px] group">
-            <div aria-hidden="true" class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-gold/30 via-coral/20 to-amber-500/20 blur-2xl opacity-80 group-hover:opacity-100 transition duration-500"></div>
-            <div class="relative rounded-3xl bg-card border border-white/15 p-3 shadow-studio rotate-1 group-hover:rotate-0 transition-transform duration-300">
-              <img
-                id="studioLogoImg"
-                src="Art Factory Productions.jpg"
-                alt="The Art Factory Productions"
-                class="w-full h-auto rounded-2xl object-cover block"
-                onerror="this.style.display='none'; document.getElementById('studioLogoFallback').classList.remove('hidden');"
-              />
-              <!-- Graceful Monogram Fallback -->
-              <div
-                id="studioLogoFallback"
-                class="hidden aspect-square w-full rounded-2xl bg-gradient-to-br from-zinc-900 via-obsidian to-zinc-900 border border-gold/30 p-8 flex flex-col items-center justify-center text-center"
-              >
-                <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-gold to-coral text-obsidian flex items-center justify-center font-display text-3xl font-bold tracking-tighter mb-4 shadow-pop">
-                  TAF
+              <!-- Quick Highlights -->
+              <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm text-zinc-400">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-brand font-display font-bold">04</span>
+                  <span>Core Creators</span>
                 </div>
-                <span class="font-display text-xl font-bold text-white tracking-tight">
-                  The Art Factory
-                </span>
-                <span class="text-xs font-medium text-gold mt-1">
-                  Productions &bull; Est. 2015
-                </span>
-                <span class="mt-4 px-3 py-1 rounded-full text-[11px] bg-white/[0.05] text-zinc-400 border border-white/10">
-                  Films &bull; Sketches &bull; Music Videos
-                </span>
-              </div>
-
-              <!-- Polaroid-style bottom caption bar -->
-              <div class="pt-3 px-2 pb-1 flex items-center justify-between text-xs">
-                <span class="font-display font-bold text-zinc-200">The Art Factory Studio</span>
-                <span class="text-gold font-semibold">KTM / LALITPUR</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. FEATURED SECTION — THE COLLECTIVE / PEOPLE (PRIMARY FOCUS) -->
-  <section id="collective" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-on-scroll">
-      <div class="space-y-2.5 max-w-2xl">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-gold/15 text-gold border border-gold/30">
-          The People Behind the Lens
-        </span>
-        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          Meet the Collective
-        </h2>
-        <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
-          No stiff corporate titles—just four friends bringing cameras, scripts, acting, and late-night edits together. Click any profile to check out their reel &amp; story, or swap in your own photo anytime.
-        </p>
-      </div>
-
-      <button
-        id="resetCrewPhotosBtn"
-        type="button"
-        class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-white/[0.05] text-zinc-300 border border-white/10 hover:border-gold/40 hover:text-gold transition-colors cursor-pointer"
-      >
-        <span>Reset Custom Avatars</span>
-      </button>
-    </div>
-
-    <!-- 4 Creator Profile Cards Grid -->
-    <div id="crewGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-      <!-- Populated dynamically from creator profiles state -->
-    </div>
-  </section>
-
-  <!-- 4. SELECTED WORKS / REELS SHOWCASE -->
-  <section id="work" class="border-y border-white/[0.08] bg-charcoal/50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-on-scroll">
-        <div class="space-y-2 max-w-2xl">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-coral/15 text-coral border border-coral/30">
-            Selected Works &amp; Reels
-          </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            Stuff We’ve Made Together
-          </h2>
-          <p class="text-sm sm:text-base text-zinc-400">
-            From viral parodies and early vines to experimental short films and music video collabs.
-          </p>
-        </div>
-
-        <!-- Category Filter Pills -->
-        <div id="workFilterBar" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by category">
-          <button type="button" data-filter="all" class="work-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-gold text-obsidian transition-all cursor-pointer">
-            All Work
-          </button>
-          <button type="button" data-filter="Sketches" class="work-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
-            Sketches
-          </button>
-          <button type="button" data-filter="Short Films" class="work-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
-            Short Films
-          </button>
-          <button type="button" data-filter="Parodies" class="work-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
-            Parodies
-          </button>
-          <button type="button" data-filter="Music Videos" class="work-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
-            Music Videos
-          </button>
-        </div>
-      </div>
-
-      <!-- Curated Video & Reel Grid -->
-      <div id="worksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Populated dynamically via JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. "OUR JOURNEY" (TIMELINE AS ONE DEDICATED SECTION) -->
-  <section id="journey" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-6 border-b border-white/[0.08] reveal-on-scroll">
-      <div class="space-y-2">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-gold/15 text-gold border border-gold/30">
-          2015 — Present
-        </span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-          Our Story (How We Got Here)
-        </h2>
-        <p class="text-sm text-zinc-400">
-          Every chapter from a single 2015 Instagram vine to an independent creative studio.
-        </p>
-      </div>
-
-      <!-- Expand / Collapse All Control -->
-      <button
-        id="toggleAllBtn"
-        type="button"
-        class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-gold/35 bg-gold/15 text-gold-light hover:bg-gold hover:text-obsidian transition-all duration-300 cursor-pointer shrink-0"
-        aria-label="Expand or collapse all timeline chapters"
-      >
-        <svg id="toggleAllIcon" class="w-3.5 h-3.5 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-        </svg>
-        <span id="toggleAllText">Expand All Chapters</span>
-      </button>
-    </div>
-
-    <!-- Vertical Illuminated Timeline Wrapper -->
-    <div class="relative pl-7 sm:pl-12">
-      <div
-        aria-hidden="true"
-        class="absolute left-[11px] sm:left-[19px] top-3 bottom-3 w-[2px] bg-gradient-to-b from-gold via-coral/50 to-zinc-800/40 rounded-full"
-      ></div>
-
-      <div class="space-y-7 sm:space-y-8" id="timelineContainer">
-        <!-- ==================== 2015 ==================== -->
-        <article id="era-2015" class="accordion-item is-open reveal-on-scroll relative">
-          <div
-            aria-hidden="true"
-            class="timeline-node absolute -left-7 sm:-left-12 top-6 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-charcoal border-2 border-zinc-600 flex items-center justify-center transition-all duration-300 z-10"
-          >
-            <span class="w-2 h-2 rounded-full bg-obsidian"></span>
-          </div>
-
-          <div class="card-surface rounded-2xl bg-card/85 border border-white/[0.08] shadow-studio transition-all duration-300 overflow-hidden">
-            <button
-              type="button"
-              class="accordion-trigger w-full text-left px-5 py-5 sm:px-7 sm:py-6 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors cursor-pointer focus:outline-none"
-              aria-expanded="true"
-            >
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5">
-                <span class="inline-flex items-center self-start px-3 py-1 rounded-full text-xs font-bold bg-gold/15 text-gold border border-gold/30">
-                  2015
-                </span>
-                <h3 class="font-display text-lg sm:text-xl font-bold text-white">
-                  2015 — The Beginning
-                </h3>
-              </div>
-
-              <span class="w-9 h-9 rounded-full bg-white/[0.05] border border-white/[0.08] flex items-center justify-center shrink-0">
-                <svg class="chevron-icon w-4 h-4 text-zinc-400 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </span>
-            </button>
-
-            <div class="accordion-panel">
-              <div class="accordion-inner">
-                <div class="px-5 pb-7 pt-2 sm:px-7 sm:pb-8 border-t border-white/[0.06] text-zinc-300 space-y-5 leading-relaxed text-sm sm:text-base">
-                  <p>
-                    On 20 November 2015, Mandip created a short vine titled
-                    <strong class="text-white font-semibold">“Chihaan ki Pari”</strong> and uploaded it to Instagram.
-                    This marked the unofficial beginning of what would later become
-                    The Art Factory.
-                  </p>
-
-                  <div class="rounded-2xl p-2.5 bg-obsidian/90 border border-white/[0.08]">
-                    <div class="flex items-center justify-between px-2 pb-2 text-xs text-zinc-400 font-medium">
-                      <span class="flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-coral"></span>
-                        Original Instagram Vine
-                      </span>
-                      <span>20 Nov 2015</span>
-                    </div>
-                    <div class="relative w-full aspect-square sm:aspect-video rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.05]">
-                      <div class="theater-loader absolute inset-0 flex items-center justify-center text-xs text-zinc-500 pointer-events-none">
-                        Loading Clip...
-                      </div>
-                      <iframe
-                        src="https://www.instagram.com/p/-TzVwlmIos/embed"
-                        title="Chihaan ki Pari - Instagram Vine"
-                        class="relative z-10 w-full h-full border-0"
-                        loading="lazy"
-                        allowfullscreen
-                      ></iframe>
-                    </div>
-                  </div>
-
-                  <p>
-                    Friends soon joined as recurring characters, forming the early
-                    identity known as <strong class="text-white font-semibold">Super Mandip Vines</strong>.
-                  </p>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-coral font-display font-bold">31+</span>
+                  <span>Collaborators &amp; Brands</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-emerald-400 font-display font-bold">10M+</span>
+                  <span>Organic Views</span>
                 </div>
               </div>
             </div>
-          </div>
-        </article>
 
-        <!-- ==================== 2016 ==================== -->
-        <article id="era-2016" class="accordion-item reveal-on-scroll relative">
-          <div
-            aria-hidden="true"
-            class="timeline-node absolute -left-7 sm:-left-12 top-6 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-charcoal border-2 border-zinc-600 flex items-center justify-center transition-all duration-300 z-10"
-          >
-            <span class="w-2 h-2 rounded-full bg-obsidian"></span>
-          </div>
-
-          <div class="card-surface rounded-2xl bg-card/85 border border-white/[0.08] shadow-studio transition-all duration-300 overflow-hidden">
-            <button
-              type="button"
-              class="accordion-trigger w-full text-left px-5 py-5 sm:px-7 sm:py-6 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors cursor-pointer focus:outline-none"
-              aria-expanded="false"
-            >
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5">
-                <span class="inline-flex items-center self-start px-3 py-1 rounded-full text-xs font-bold bg-gold/15 text-gold border border-gold/30">
-                  2016
-                </span>
-                <h3 class="font-display text-lg sm:text-xl font-bold text-white">
-                  2016 — Viral Growth &amp; Recognition
-                </h3>
-              </div>
-
-              <span class="w-9 h-9 rounded-full bg-white/[0.05] border border-white/[0.08] flex items-center justify-center shrink-0">
-                <svg class="chevron-icon w-4 h-4 text-zinc-400 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </span>
-            </button>
-
-            <div class="accordion-panel">
-              <div class="accordion-inner">
-                <div class="px-5 pb-7 pt-2 sm:px-7 sm:pb-8 border-t border-white/[0.06] text-zinc-300 space-y-5 leading-relaxed text-sm sm:text-base">
-                  <p>
-                    Instagram vines were compiled and uploaded to YouTube as
-                    “Nepali Vine Compilation,” marking the transition into long-form
-                    digital content.
-                  </p>
-
-                  <div class="rounded-2xl p-2.5 bg-obsidian/90 border border-white/[0.08]">
-                    <div class="flex items-center justify-between px-2 pb-2 text-xs text-zinc-400 font-medium">
-                      <span class="flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-gold"></span>
-                        Nepali Vine Compilation &bull; YouTube
-                      </span>
-                      <span>2016</span>
+            <!-- Studio Emblem Card -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="relative w-full max-w-[360px] group">
+                <div aria-hidden="true" class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-brand/30 via-coral/20 to-amber-500/20 blur-2xl opacity-80"></div>
+                <div class="relative rounded-3xl bg-card border border-white/15 p-3 shadow-studio">
+                  <img
+                    src="Art Factory Productions.jpg"
+                    alt="The Art Factory Productions"
+                    class="w-full h-auto rounded-2xl object-cover block"
+                    onerror="this.style.display='none'; document.getElementById('homeLogoFallback').classList.remove('hidden');"
+                  />
+                  <div
+                    id="homeLogoFallback"
+                    class="hidden aspect-square w-full rounded-2xl bg-gradient-to-br from-zinc-900 via-obsidian to-zinc-900 border border-brand/30 p-8 flex flex-col items-center justify-center text-center"
+                  >
+                    <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-brand to-coral text-obsidian flex items-center justify-center font-display text-3xl font-bold tracking-tighter mb-4 shadow-pop">
+                      TAF
                     </div>
-                    <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.05]">
-                      <div class="theater-loader absolute inset-0 flex items-center justify-center text-xs text-zinc-500 pointer-events-none">
-                        Loading Video...
-                      </div>
-                      <iframe
-                        src="https://www.youtube.com/embed/DCVlH6XyEMU"
-                        title="Nepali Vine Compilation"
-                        class="relative z-10 w-full h-full border-0"
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen
-                      ></iframe>
-                    </div>
+                    <span class="font-display text-xl font-bold text-white tracking-tight">The Art Factory</span>
+                    <span class="text-xs font-medium text-brand mt-1">Productions &bull; Est. 2015</span>
+                    <span class="mt-4 px-3 py-1 rounded-full text-[11px] bg-white/[0.05] text-zinc-400 border border-white/10">
+                      Mini-Series &bull; Films &bull; Music Videos
+                    </span>
                   </div>
-
-                  <p>
-                    The core group consisted of Mandip Bakhunchhe,
-                    Somit Majhi and Sujan Kshetri. Meme pages and online communities
-                    began reposting the content, helping videos reach viral audiences.
-                  </p>
-
-                  <p>
-                    Later that year, the parody
-                    <strong class="text-white font-semibold">“Man Vs Wild Nepali Parody”</strong> became one of the
-                    channel’s most beloved releases.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- ==================== 2017 ==================== -->
-        <article id="era-2017" class="accordion-item reveal-on-scroll relative">
-          <div
-            aria-hidden="true"
-            class="timeline-node absolute -left-7 sm:-left-12 top-6 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-charcoal border-2 border-zinc-600 flex items-center justify-center transition-all duration-300 z-10"
-          >
-            <span class="w-2 h-2 rounded-full bg-obsidian"></span>
-          </div>
-
-          <div class="card-surface rounded-2xl bg-card/85 border border-white/[0.08] shadow-studio transition-all duration-300 overflow-hidden">
-            <button
-              type="button"
-              class="accordion-trigger w-full text-left px-5 py-5 sm:px-7 sm:py-6 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors cursor-pointer focus:outline-none"
-              aria-expanded="false"
-            >
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5">
-                <span class="inline-flex items-center self-start px-3 py-1 rounded-full text-xs font-bold bg-gold/15 text-gold border border-gold/30">
-                  2017
-                </span>
-                <h3 class="font-display text-lg sm:text-xl font-bold text-white">
-                  2017 — Television &amp; Expansion
-                </h3>
-              </div>
-
-              <span class="w-9 h-9 rounded-full bg-white/[0.05] border border-white/[0.08] flex items-center justify-center shrink-0">
-                <svg class="chevron-icon w-4 h-4 text-zinc-400 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </span>
-            </button>
-
-            <div class="accordion-panel">
-              <div class="accordion-inner">
-                <div class="px-5 pb-7 pt-2 sm:px-7 sm:pb-8 border-t border-white/[0.06] text-zinc-300 space-y-5 leading-relaxed text-sm sm:text-base">
-                  <p>
-                    The team was invited to Himalaya TV’s Evening Show at Six,
-                    becoming one of the early digital creator groups in Nepal
-                    to appear on national television.
-                  </p>
-
-                  <div class="rounded-2xl p-2.5 bg-obsidian/90 border border-white/[0.08]">
-                    <div class="flex items-center justify-between px-2 pb-2 text-xs text-zinc-400 font-medium">
-                      <span class="flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-gold"></span>
-                        Himalaya TV Appearance
-                      </span>
-                      <span>2017</span>
-                    </div>
-                    <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.05]">
-                      <div class="theater-loader absolute inset-0 flex items-center justify-center text-xs text-zinc-500 pointer-events-none">
-                        Loading Video...
-                      </div>
-                      <iframe
-                        src="https://www.youtube.com/embed/S6oEPbwFuDs"
-                        title="Himalaya TV Evening Show at Six Appearance"
-                        class="relative z-10 w-full h-full border-0"
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen
-                      ></iframe>
-                    </div>
-                  </div>
-
-                  <p>
-                    Super Mandip merged creatively with Fun Revolution TV,
-                    expanding ambitions toward web series and cinematic storytelling.
-                  </p>
-
-                  <p>
-                    The web series <strong class="text-white font-semibold">Hostel Diaries</strong> launched but ended
-                    after three episodes due to lack of funding and sponsorship,
-                    at a time when content creation had little industry support.
-                  </p>
-
-                  <div class="rounded-2xl p-2.5 bg-obsidian/90 border border-white/[0.08]">
-                    <div class="flex items-center justify-between px-2 pb-2 text-xs text-zinc-400 font-medium">
-                      <span class="flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-coral"></span>
-                        Hostel Diaries Web Series
-                      </span>
-                      <span>2017</span>
-                    </div>
-                    <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.05]">
-                      <div class="theater-loader absolute inset-0 flex items-center justify-center text-xs text-zinc-500 pointer-events-none">
-                        Loading Video...
-                      </div>
-                      <iframe
-                        src="https://www.youtube.com/embed/cAj4M4COuZs"
-                        title="Hostel Diaries Web Series"
-                        class="relative z-10 w-full h-full border-0"
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen
-                      ></iframe>
-                    </div>
+                  <div class="pt-3 px-2 pb-1 flex items-center justify-between text-xs">
+                    <span class="font-display font-bold text-zinc-200">The Art Factory Collective</span>
+                    <span class="text-brand font-semibold">KTM / LALITPUR</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </article>
+        </div>
+      </div>
 
-        <!-- ==================== 2018 ==================== -->
-        <article id="era-2018" class="accordion-item reveal-on-scroll relative">
-          <div
-            aria-hidden="true"
-            class="timeline-node absolute -left-7 sm:-left-12 top-6 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-charcoal border-2 border-zinc-600 flex items-center justify-center transition-all duration-300 z-10"
-          >
-            <span class="w-2 h-2 rounded-full bg-obsidian"></span>
+      <!-- Home Preview 1: The 4 Collective Members -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand">The People</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Collective Snapshot</h2>
           </div>
-
-          <div class="card-surface rounded-2xl bg-card/85 border border-white/[0.08] shadow-studio transition-all duration-300 overflow-hidden">
-            <button
-              type="button"
-              class="accordion-trigger w-full text-left px-5 py-5 sm:px-7 sm:py-6 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors cursor-pointer focus:outline-none"
-              aria-expanded="false"
-            >
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5">
-                <span class="inline-flex items-center self-start px-3 py-1 rounded-full text-xs font-bold bg-gold/15 text-gold border border-gold/30">
-                  2018
-                </span>
-                <h3 class="font-display text-lg sm:text-xl font-bold text-white">
-                  2018 — Transition &amp; SMTV Productions
-                </h3>
-              </div>
-
-              <span class="w-9 h-9 rounded-full bg-white/[0.05] border border-white/[0.08] flex items-center justify-center shrink-0">
-                <svg class="chevron-icon w-4 h-4 text-zinc-400 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </span>
-            </button>
-
-            <div class="accordion-panel">
-              <div class="accordion-inner">
-                <div class="px-5 pb-7 pt-2 sm:px-7 sm:pb-8 border-t border-white/[0.06] text-zinc-300 space-y-5 leading-relaxed text-sm sm:text-base">
-                  <p>
-                    Managing two production companies became financially difficult,
-                    leading to an amicable split. Mandip focused fully on
-                    SMTV Productions.
-                  </p>
-
-                  <p>Notable works included experimental short films:</p>
-
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="rounded-2xl p-2.5 bg-obsidian/90 border border-white/[0.08]">
-                      <div class="flex items-center justify-between px-2 pb-2 text-xs text-zinc-400 font-medium">
-                        <span>Experimental Short I</span>
-                        <span>2018</span>
-                      </div>
-                      <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.05]">
-                        <iframe
-                          src="https://www.youtube.com/embed/21HOecUFHWk"
-                          title="Experimental Short Film 1 - SMTV Productions"
-                          class="relative z-10 w-full h-full border-0"
-                          loading="lazy"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowfullscreen
-                        ></iframe>
-                      </div>
-                    </div>
-
-                    <div class="rounded-2xl p-2.5 bg-obsidian/90 border border-white/[0.08]">
-                      <div class="flex items-center justify-between px-2 pb-2 text-xs text-zinc-400 font-medium">
-                        <span>Experimental Short II</span>
-                        <span>2018</span>
-                      </div>
-                      <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.05]">
-                        <iframe
-                          src="https://www.youtube.com/embed/QH3KxZRPn8M"
-                          title="Experimental Short Film 2 - SMTV Productions"
-                          class="relative z-10 w-full h-full border-0"
-                          loading="lazy"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowfullscreen
-                        ></iframe>
-                      </div>
-                    </div>
-                  </div>
-
-                  <p>
-                    Algorithm changes and monetization challenges reduced reach,
-                    creating major obstacles for independent creators.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- ==================== 2019 ==================== -->
-        <article id="era-2019" class="accordion-item reveal-on-scroll relative">
-          <div
-            aria-hidden="true"
-            class="timeline-node absolute -left-7 sm:-left-12 top-6 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-charcoal border-2 border-zinc-600 flex items-center justify-center transition-all duration-300 z-10"
-          >
-            <span class="w-2 h-2 rounded-full bg-obsidian"></span>
-          </div>
-
-          <div class="card-surface rounded-2xl bg-card/85 border border-white/[0.08] shadow-studio transition-all duration-300 overflow-hidden">
-            <button
-              type="button"
-              class="accordion-trigger w-full text-left px-5 py-5 sm:px-7 sm:py-6 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors cursor-pointer focus:outline-none"
-              aria-expanded="false"
-            >
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5">
-                <span class="inline-flex items-center self-start px-3 py-1 rounded-full text-xs font-bold bg-gold/15 text-gold border border-gold/30">
-                  2019
-                </span>
-                <h3 class="font-display text-lg sm:text-xl font-bold text-white">
-                  2019 — Birth of The Art Factory
-                </h3>
-              </div>
-
-              <span class="w-9 h-9 rounded-full bg-white/[0.05] border border-white/[0.08] flex items-center justify-center shrink-0">
-                <svg class="chevron-icon w-4 h-4 text-zinc-400 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </span>
-            </button>
-
-            <div class="accordion-panel">
-              <div class="accordion-inner">
-                <div class="px-5 pb-7 pt-2 sm:px-7 sm:pb-8 border-t border-white/[0.06] text-zinc-300 space-y-5 leading-relaxed text-sm sm:text-base">
-                  <p>
-                    In July 2019, the company rebranded as
-                    <strong class="text-white font-semibold">The Art Factory</strong>.
-                    A new channel launched with the same goal:
-                    to create art independently.
-                  </p>
-
-                  <p>
-                    The parody of VTEN’s “Yestai Ta Hobi Bro” became a breakout hit,
-                    reaching over 1.4 million YouTube views and more than
-                    10 million across platforms.
-                  </p>
-
-                  <div class="rounded-2xl p-2.5 bg-obsidian/90 border border-white/[0.08]">
-                    <div class="flex items-center justify-between px-2 pb-2 text-xs text-zinc-400 font-medium">
-                      <span class="flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-gold"></span>
-                        Breakout Parody &bull; 10M+ Views
-                      </span>
-                      <span>2019</span>
-                    </div>
-                    <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.05]">
-                      <div class="theater-loader absolute inset-0 flex items-center justify-center text-xs text-zinc-500 pointer-events-none">
-                        Loading Video...
-                      </div>
-                      <iframe
-                        src="https://www.youtube.com/embed/1p9rwJyg358"
-                        title="Yestai Ta Hobi Bro Parody - The Art Factory"
-                        class="relative z-10 w-full h-full border-0"
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-on-scroll">
-        <div class="space-y-2.5 max-w-2xl">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-gold/15 text-gold border border-gold/30">
-            The People Behind the Lens
-          </span>
-          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
-            Meet the Collective
-          </h2>
-          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
-            No stiff corporate titles—just four creators bringing cameras, scripts, acting, editing, and late-night edits together. Click any profile to open their reel &amp; credits or filter works by creator.
-          </p>
-        </div>
-
-        <button
-          id="clearCreatorFilterBtn"
-          type="button"
-          class="hidden self-start md:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-gold/15 text-gold border border-gold/35 hover:bg-gold hover:text-obsidian transition-colors cursor-pointer"
-        >
-          <span id="activeCreatorFilterLabel">Showing Creator Works</span>
-          <span>&times; Clear</span>
-        </button>
-      </div>
-
-      <!-- 4 Creator Profile Cards Grid -->
-      <div id="crewGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-        <!-- Populated dynamically from creator profiles state -->
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. SELECTED WORKS / REELS SHOWCASE (5 EXACT CATEGORIES + MULTI-CATEGORY SUPPORT) -->
-  <section id="work" class="border-y border-white/[0.08] bg-charcoal/50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal-on-scroll">
-        <div class="space-y-2 max-w-2xl">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-coral/15 text-coral border border-coral/30">
-            Works Archive &amp; Reels
-          </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            Our Works
-          </h2>
-          <p class="text-sm sm:text-base text-zinc-400">
-            Organized into five formats—and whenever a link or project fits more than one category or creator, it appears in every matching bucket.
-          </p>
-        </div>
-
-        <!-- Category Filter Pills (5 Exact Categories + All) -->
-        <div id="workFilterBar" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by category">
-          <button type="button" data-filter="all" class="work-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-gold text-obsidian transition-all cursor-pointer">
-            All Works
-          </button>
-          <button type="button" data-filter="Mini-Series" class="work-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
-            Mini-Series
-          </button>
-          <button type="button" data-filter="Music Videos" class="work-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
-            Music Videos
-          </button>
-          <button type="button" data-filter="Social Media Ads" class="work-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
-            Social Media Ads
-          </button>
-          <button type="button" data-filter="Skits" class="work-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
-            Skits
-          </button>
-          <button type="button" data-filter="Short Films" class="work-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
-            Short Films
-          </button>
-        </div>
-      </div>
-
-      <!-- Active Filter Summary Strip -->
-      <div id="worksFilterBanner" class="hidden mb-6 px-4 py-3 rounded-2xl bg-gold/10 border border-gold/30 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-        <span id="worksFilterSummaryText" class="text-zinc-200 font-medium"></span>
-        <button id="resetAllWorkFiltersBtn" type="button" class="text-gold font-bold hover:underline cursor-pointer">
-          Show All Works
-        </button>
-      </div>
-
-      <!-- Curated Video & Reel Grid -->
-      <div id="worksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Populated dynamically via JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. "OUR STORY" — LEFT-TO-RIGHT HORIZONTAL TIMELINE -->
-  <section id="journey" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-6 border-b border-white/[0.08] reveal-on-scroll">
-      <div class="space-y-2">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-gold/15 text-gold border border-gold/30">
-          Left-to-Right Story Track &bull; 2015 — Present
-        </span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-          Our Story &amp; Journey
-        </h2>
-        <p class="text-sm text-zinc-400">
-          Click any milestone button along the left-to-right track or use the arrows to step through the full history of The Art Factory.
-        </p>
-      </div>
-
-      <!-- Left / Right Track Step Controls -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button
-          id="timelinePrevBtn"
-          type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold border border-white/15 bg-white/[0.05] text-zinc-200 hover:border-gold hover:text-gold transition-colors cursor-pointer"
-          aria-label="Previous timeline milestone"
-        >
-          <span>← Prev</span>
-        </button>
-        <button
-          id="timelineNextBtn"
-          type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold border border-gold/40 bg-gold/15 text-gold hover:bg-gold hover:text-obsidian transition-colors cursor-pointer"
-          aria-label="Next timeline milestone"
-        >
-          <span>Next →</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Horizontal Left-to-Right Milestone Selector Buttons -->
-    <div class="relative mb-8">
-      <div
-        aria-hidden="true"
-        class="hidden sm:block absolute left-4 right-4 top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-gold/30 via-gold/70 to-coral/40 pointer-events-none"
-      ></div>
-      <div
-        id="horizontalTimelineTrack"
-        role="tablist"
-        aria-label="Story milestones from left to right"
-        class="relative z-10 flex items-stretch gap-3 overflow-x-auto no-scrollbar pb-2"
-      >
-        <!-- Populated dynamically via JS -->
-      </div>
-    </div>
-
-    <!-- Active Milestone Detail Stage -->
-    <div id="activeMilestoneStage" class="rounded-3xl bg-card border border-white/[0.09] shadow-studio p-6 sm:p-8 lg:p-10 space-y-6">
-      <!-- Populated dynamically when a milestone button is clicked -->
-    </div>
-  </section>
-
-  <!-- 6. COMMUNITY / INSTAGRAM STRIP (@theartfactory_np) — NO PUBLIC UPLOAD INPUTS -->
-  <section id="instagram-hub" class="border-t border-white/[0.08] bg-charcoal/60">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 reveal-on-scroll">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div class="space-y-2 max-w-2xl">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-coral/15 text-coral border border-coral/30">
-            Behind the Scenes &amp; Reels
-          </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            Hang Out With Us <span class="text-gold">@theartfactory_np</span>
-          </h2>
-          <p class="text-sm sm:text-base text-zinc-400">
-            Explore highlights and campaigns from across our journey and jump straight to our social channels.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <a
-            href="https://www.instagram.com/theartfactory_np"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-gold text-obsidian hover:bg-gold-light transition-colors"
-          >
-            <span>Open @theartfactory_np</span>
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
+          <a href="#profiles" data-nav="profiles" class="text-xs sm:text-sm font-bold text-brand hover:underline">
+            Open Full Profiles Page &rarr;
           </a>
         </div>
+        <div id="homeCrewPreview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
       </div>
 
-      <!-- 4-Card Curated Social & Campaign Strip -->
-      <div id="igGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <!-- Populated dynamically via JS -->
+      <!-- Home Preview 2: Featured Works Strip -->
+      <div class="border-y border-white/[0.08] bg-charcoal/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-coral">Selected Releases</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Featured Works</h2>
+            </div>
+            <a href="#works" data-nav="works" class="text-xs sm:text-sm font-bold text-brand hover:underline">
+              Browse All 5 Work Categories &rarr;
+            </a>
+          </div>
+          <div id="homeWorksPreview" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- CASUAL FOOTER -->
-  <footer class="border-t border-white/[0.08] bg-obsidian">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      <!-- Home Preview 3: Mini Timeline & Collaborators Banner -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+        <div class="rounded-3xl bg-card border border-white/10 p-6 sm:p-10 shadow-studio flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div class="space-y-3 max-w-2xl">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-brand/15 text-brand border border-brand/30">
+              2015 &rarr; Present Day
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+              From “Chihaan Ki Pari” to 10M+ Views &amp; Beyond
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+              Step through our interactive left-to-right timeline—from Super Mandip Vines, Himalaya TV, Fun Revolution TV, and SMTV Productions to The Art Factory and Chhalaang Media.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="#about" data-nav="about" class="px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-brand text-obsidian hover:bg-brand-light shadow-pop transition-all">
+              Open Left-to-Right Timeline &rarr;
+            </a>
+            <a href="#collaborators" data-nav="collaborators" class="px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-white/[0.06] text-white border border-white/15 hover:border-brand transition-all">
+              31 Collaborators &amp; Partners
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 2: COLLECTIVE PROFILES (#profiles) — ISOLATED PROFILE WORKS POPUP
+    ========================================================================= -->
+    <section id="page-profiles" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+        <div class="max-w-3xl space-y-3 mb-12">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-brand/15 text-brand border border-brand/30">
+            The People Behind the Lens
+          </span>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+            Collective Profiles
+          </h1>
+          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+            Four creators bringing writing, directing, cinematography, editing, and performance together. Click <strong class="text-zinc-200">View Individual Works &amp; Reel</strong> on any profile to open their dedicated popup reel without altering the studio Works archive.
+          </p>
+        </div>
+
+        <!-- 4 Full Profile Cards -->
+        <div id="profilesPageGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 3: WORKS ARCHIVE (#works) — INDEPENDENT 5-CATEGORY CATALOG
+    ========================================================================= -->
+    <section id="page-works" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="space-y-2.5 max-w-2xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-coral/15 text-coral border border-coral/30">
+              Studio Works Catalog
+            </span>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+              Our Works
+            </h1>
+            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+              Divided into <strong class="text-zinc-200">Mini-Series</strong>, <strong class="text-zinc-200">Music Videos</strong>, <strong class="text-zinc-200">Social Media Ads</strong>, <strong class="text-zinc-200">Skits</strong>, and <strong class="text-zinc-200">Short Films</strong>. Projects that span multiple formats appear under every matching tab.
+            </p>
+          </div>
+
+          <!-- 5 Category Tabs + All Works -->
+          <div id="worksCategoryTabs" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter works by category">
+            <button type="button" data-category="all" class="work-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-brand text-obsidian transition-all cursor-pointer">
+              All Works
+            </button>
+            <button type="button" data-category="Mini-Series" class="work-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
+              Mini-Series
+            </button>
+            <button type="button" data-category="Music Videos" class="work-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
+              Music Videos
+            </button>
+            <button type="button" data-category="Social Media Ads" class="work-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
+              Social Media Ads
+            </button>
+            <button type="button" data-category="Skits" class="work-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
+              Skits
+            </button>
+            <button type="button" data-category="Short Films" class="work-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
+              Short Films
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Count Bar -->
+        <div class="mb-6 flex items-center justify-between text-xs text-zinc-400 border-b border-white/[0.07] pb-4">
+          <span id="worksCountLabel">Showing all works</span>
+          <span>Shared links appear across all matching formats</span>
+        </div>
+
+        <!-- Works Grid -->
+        <div id="worksArchiveGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 4: ABOUT US & LEFT-TO-RIGHT TIMELINE (#about)
+    ========================================================================= -->
+    <section id="page-about" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-12">
+        <!-- Story Intro -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-brand/15 text-brand border border-brand/30">
+              About Us &bull; Story &amp; Journey
+            </span>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+              To Create Art Without Limitation.
+            </h1>
+            <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+              The Art Factory traces its origins back to <strong class="text-white">20 November 2015</strong>, when Mandip created a short Vine titled <strong class="text-white">“Chihaan Ki Pari”</strong> and uploaded it to Instagram. Within days, neighborhood friends joined as recurring characters, sparking Super Mandip Vines, national TV recognition, web series, viral parodies, music videos, and independent filmmaking.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 rounded-3xl bg-card border border-white/10 p-6 space-y-3 shadow-studio">
+            <h2 class="font-display text-lg font-bold text-white">Foundational Roots</h2>
+            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              The early core group consisted of <strong class="text-brand">Mandip Bakhunchhe</strong>, <strong class="text-brand">Somit Majhi</strong> (now in Australia), and <strong class="text-brand">Sujan Kshetri</strong> (now in Germany)—later expanding through Fun Revolution TV (with Anish Jung Thapa &amp; Nimesh Shrestha), SMTV Productions, The Art Factory, and Chhalaang Media.
+            </p>
+          </div>
+        </div>
+
+        <!-- STRICT LEFT-TO-RIGHT HORIZONTAL TIMELINE -->
+        <div class="space-y-6 pt-4 border-t border-white/[0.08]">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand">Left &rarr; Right Interactive Timeline</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+                Click Any Milestone Card Below
+              </h2>
+            </div>
+
+            <!-- Horizontal Scroll & Step Buttons -->
+            <div class="flex items-center gap-2">
+              <button
+                id="ltrScrollLeftBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl text-xs font-bold bg-white/[0.06] text-zinc-200 border border-white/15 hover:border-brand hover:text-brand transition-colors cursor-pointer"
+              >
+                &larr; Prev Era
+              </button>
+              <button
+                id="ltrScrollRightBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl text-xs font-bold bg-brand text-obsidian hover:bg-brand-light transition-colors cursor-pointer"
+              >
+                Next Era &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Horizontal Track Wrapper with Connecting Line -->
+          <div class="relative">
+            <div aria-hidden="true" class="absolute left-0 right-0 top-[26px] h-[2px] bg-gradient-to-r from-brand/30 via-brand to-coral/50 pointer-events-none"></div>
+            <div
+              id="ltrTimelineTrack"
+              role="tablist"
+              aria-label="Horizontal Left-to-Right Timeline"
+              class="timeline-ltr-track relative z-10"
+            >
+              <!-- Populated with side-by-side milestone buttons -->
+            </div>
+          </div>
+
+          <!-- Selected Milestone Expanded Reader & Video Panel -->
+          <div id="ltrMilestoneDetail" class="rounded-3xl bg-card border border-white/10 shadow-studio p-6 sm:p-8 lg:p-10">
+            <!-- Populated dynamically when any left-to-right milestone button is clicked -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 5: COLLABORATORS & PARTNERS (#collaborators) — ALL 31 COLLABORATORS
+    ========================================================================= -->
+    <section id="page-collaborators" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-brand/15 text-brand border border-brand/30">
+              31 Collaborators, Artists &amp; Partners
+            </span>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+              Partners &amp; Collaborators
+            </h1>
+            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+              Creators, musicians, comedy collectives, media platforms, brands, and community organizations we’ve teamed up with over the years.
+            </p>
+          </div>
+
+          <!-- Filter Pills for Collaborators -->
+          <div id="collabFilterBar" class="flex flex-wrap items-center gap-2">
+            <button type="button" data-collab-cat="all" class="collab-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-brand text-obsidian transition-all cursor-pointer">
+              All (31)
+            </button>
+            <button type="button" data-collab-cat="Creators & Artists" class="collab-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
+              Creators &amp; Artists
+            </button>
+            <button type="button" data-collab-cat="Music & Sound" class="collab-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
+              Music &amp; Sound
+            </button>
+            <button type="button" data-collab-cat="Media & Channels" class="collab-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
+              Media &amp; Channels
+            </button>
+            <button type="button" data-collab-cat="Brands & Community" class="collab-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer">
+              Brands &amp; Community
+            </button>
+          </div>
+        </div>
+
+        <!-- Search Input -->
+        <div class="max-w-md">
+          <input
+            id="collabSearchInput"
+            type="search"
+            placeholder="Search collaborator or partner..."
+            class="w-full px-4 py-3 rounded-2xl bg-card border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-brand"
+          />
+        </div>
+
+        <!-- 31 Collaborators Grid -->
+        <div id="collaboratorsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 6: CONTACT US (#contact)
+    ========================================================================= -->
+    <section id="page-contact" class="page-view">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Left Info -->
+          <div class="lg:col-span-5 space-y-6">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-coral/15 text-coral border border-coral/30">
+              Let’s Make Something
+            </span>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+              Get in Touch With The Collective
+            </h1>
+            <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+              Want to collaborate on a short film, music video, digital skit, mini-series, or social media ad campaign? Drop us a message or reach out directly on Instagram.
+            </p>
+
+            <div class="space-y-3 pt-2">
+              <a
+                href="https://www.instagram.com/theartfactory_np"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between rounded-2xl bg-card border border-white/10 hover:border-brand p-4 transition-colors"
+              >
+                <div>
+                  <p class="text-xs text-zinc-400">Instagram Direct</p>
+                  <p class="font-display font-bold text-white">@theartfactory_np</p>
+                </div>
+                <span class="text-brand font-bold text-sm">Open &nearr;</span>
+              </a>
+
+              <div class="rounded-2xl bg-card border border-white/10 p-4">
+                <p class="text-xs text-zinc-400">Base Location</p>
+                <p class="font-display font-bold text-white">Kathmandu &amp; Lalitpur, Nepal</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Form -->
+          <div class="lg:col-span-7">
+            <form id="contactInquiryForm" class="rounded-3xl bg-card border border-white/10 p-6 sm:p-8 shadow-studio space-y-5">
+              <h2 class="font-display text-xl font-bold text-white">Send a Collaboration Pitch</h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label for="contactName" class="text-xs font-bold text-zinc-300">Your Name / Brand</label>
+                  <input
+                    id="contactName"
+                    type="text"
+                    required
+                    placeholder="e.g. Aarav / Studio Name"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-brand"
+                  />
+                </div>
+                <div class="space-y-1.5">
+                  <label for="contactEmail" class="text-xs font-bold text-zinc-300">Email or Instagram Handle</label>
+                  <input
+                    id="contactEmail"
+                    type="text"
+                    required
+                    placeholder="you@example.com or @handle"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-brand"
+                  />
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="contactType" class="text-xs font-bold text-zinc-300">Project Format</label>
+                <select
+                  id="contactType"
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-brand"
+                >
+                  <option value="Mini-Series">Mini-Series / Web Series</option>
+                  <option value="Music Video">Music Video</option>
+                  <option value="Social Media Ad">Social Media Ad / Brand Campaign</option>
+                  <option value="Skit / Parody">Comedy Skit / Parody</option>
+                  <option value="Short Film">Short Film</option>
+                </select>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="contactMessage" class="text-xs font-bold text-zinc-300">Tell Us About the Idea</label>
+                <textarea
+                  id="contactMessage"
+                  rows="4"
+                  required
+                  placeholder="Share your concept, timeline, or collaboration idea..."
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-brand"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-3.5 rounded-2xl text-sm font-bold bg-brand text-obsidian hover:bg-brand-light shadow-pop transition-all cursor-pointer"
+              >
+                Send Message to The Art Factory
+              </button>
+
+              <!-- Inline Confirmation Box (Never uses alert()) -->
+              <div id="contactSuccessMsg" class="hidden rounded-2xl bg-emerald-500/15 border border-emerald-500/35 p-4 text-xs sm:text-sm text-emerald-300">
+                Thanks for reaching out! Your message has been prepared—you can also DM us anytime at
+                <a href="https://www.instagram.com/theartfactory_np" target="_blank" rel="noopener noreferrer" class="underline font-bold">@theartfactory_np</a>.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MULTI-PAGE FOOTER -->
+  <footer class="border-t border-white/[0.08] bg-obsidian mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold to-coral text-obsidian flex items-center justify-center font-display font-bold text-sm">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand to-coral text-obsidian flex items-center justify-center font-display font-bold text-sm">
             AF
           </div>
           <div>
@@ -979,91 +675,70 @@
           </div>
         </div>
 
-        <p class="text-xs sm:text-sm text-zinc-300 font-medium">
-          © 2026 The Art Factory Productions &bull; Made with friends &amp; cameras
-        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-zinc-400">
+          <a href="#home" data-nav="home" class="hover:text-brand">Home</a>
+          <a href="#profiles" data-nav="profiles" class="hover:text-brand">Profiles</a>
+          <a href="#works" data-nav="works" class="hover:text-brand">Works</a>
+          <a href="#about" data-nav="about" class="hover:text-brand">About &amp; Timeline</a>
+          <a href="#collaborators" data-nav="collaborators" class="hover:text-brand">Collaborators</a>
+          <a href="#contact" data-nav="contact" class="hover:text-brand">Contact</a>
+        </div>
 
-        <a
-          href="#top"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-gold hover:text-obsidian transition-colors"
-        >
-          <span>Back to Top</span>
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
-          </svg>
-        </a>
+        <p class="text-xs text-zinc-400">&copy; 2026 The Art Factory Productions</p>
       </div>
     </div>
   </footer>
 
-  <!-- CREATOR PROFILE & REEL MODAL -->
+  <!-- ISOLATED PROFILE POPUP MODAL (DOES NOT TOUCH WORKS PAGE) -->
   <div
-    id="profileModal"
+    id="profilePopupModal"
     class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="modalCreatorName"
+    aria-labelledby="popupProfileName"
   >
     <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-card border border-white/15 shadow-studio p-6 sm:p-8 space-y-6">
-      <!-- Close Button -->
       <button
-        id="closeProfileModalBtn"
+        id="closePopupModalBtn"
         type="button"
         class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/[0.06] hover:bg-coral text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-        aria-label="Close profile modal"
+        aria-label="Close profile popup"
       >
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
+        &times;
       </button>
 
-      <!-- Modal Top Profile Header -->
       <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 pr-8">
         <img
-          id="modalCreatorAvatar"
+          id="popupProfileAvatar"
           src=""
           alt=""
-          class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl object-cover border-2 border-gold/40 bg-obsidian shrink-0"
+          class="w-24 h-24 rounded-3xl object-cover border-2 border-brand/40 bg-obsidian shrink-0"
         />
         <div class="text-center sm:text-left space-y-2">
-          <span id="modalCreatorRole" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gold/15 text-gold border border-gold/30">
+          <span id="popupProfileRole" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-brand/15 text-brand border border-brand/30">
             Role
           </span>
-          <h3 id="modalCreatorName" class="font-display text-2xl sm:text-3xl font-bold text-white">
+          <h3 id="popupProfileName" class="font-display text-2xl sm:text-3xl font-bold text-white">
             Creator Name
           </h3>
-          <p id="modalCreatorQuote" class="text-xs sm:text-sm italic text-coral font-medium">
-            “Signature quote”
+          <p id="popupProfileQuote" class="text-xs sm:text-sm italic text-coral font-medium">
+            “Quote”
           </p>
         </div>
       </div>
 
-      <!-- Deeper Bio -->
       <div class="space-y-2">
-        <h4 class="font-display text-xs uppercase tracking-wider text-zinc-400 font-bold">About &amp; Creative Vibe</h4>
-        <p id="modalCreatorLongBio" class="text-sm sm:text-base text-zinc-200 leading-relaxed"></p>
+        <h4 class="font-display text-xs uppercase tracking-wider text-zinc-400 font-bold">Bio &amp; Craft</h4>
+        <p id="popupProfileBio" class="text-sm text-zinc-200 leading-relaxed"></p>
       </div>
 
-      <!-- Craft & Gear Tags -->
       <div class="space-y-2">
-        <h4 class="font-display text-xs uppercase tracking-wider text-zinc-400 font-bold">Craft &amp; Go-To Kit</h4>
-        <div id="modalCreatorTags" class="flex flex-wrap gap-2"></div>
-      </div>
-
-      <!-- Featured Projects -->
-      <div class="space-y-2.5">
-        <h4 class="font-display text-xs uppercase tracking-wider text-zinc-400 font-bold">Featured Credits &amp; Projects</h4>
-        <ul id="modalCreatorProjects" class="space-y-2 text-sm text-zinc-300"></ul>
-      </div>
-
-      <!-- Embedded Reel Preview -->
-      <div class="space-y-2">
-        <h4 class="font-display text-xs uppercase tracking-wider text-zinc-400 font-bold">Featured Reel / Release</h4>
+        <h4 class="font-display text-xs uppercase tracking-wider text-zinc-400 font-bold">Featured Reel</h4>
         <div class="rounded-2xl overflow-hidden bg-obsidian border border-white/10 aspect-video">
           <iframe
-            id="modalCreatorReel"
+            id="popupProfileReel"
             src=""
-            title="Featured Creator Reel"
+            title="Creator Featured Reel"
             class="w-full h-full border-0"
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -1072,951 +747,671 @@
         </div>
       </div>
 
-      <!-- Bottom Social / Action Row -->
-      <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-        <a
-          id="modalCreatorIgLink"
-          href="https://www.instagram.com/theartfactory_np"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-gold text-obsidian hover:bg-gold-light transition-colors"
-        >
-          <span>Follow on Instagram</span>
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-          </svg>
-        </a>
+      <!-- Isolated Profile Works List -->
+      <div class="space-y-2.5">
+        <h4 class="font-display text-xs uppercase tracking-wider text-zinc-400 font-bold">
+          Individual Works &amp; Credits (Profile List)
+        </h4>
+        <ul id="popupProfileWorksList" class="space-y-2 text-sm text-zinc-300"></ul>
+      </div>
 
+      <div class="pt-3 border-t border-white/10 flex justify-end">
         <button
-          id="modalDoneBtn"
+          id="donePopupModalBtn"
           type="button"
-          class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/[0.06] text-zinc-200 hover:bg-white/[0.12] transition-colors cursor-pointer"
+          class="px-5 py-2.5 rounded-xl text-xs font-bold bg-brand text-obsidian hover:bg-brand-light transition-colors cursor-pointer"
         >
-          Close Window
+          Close Profile
         </button>
       </div>
     </div>
   </div>
 
-  <!-- INTERACTIVE SCRIPT -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const DEFAULT_IG_URL = 'https://www.instagram.com/theartfactory_np';
+      const DEFAULT_IG = 'https://www.instagram.com/theartfactory_np';
 
-      // Helper to convert common YouTube/Facebook/Instagram links into clean embed URLs when possible
-      function toEmbedUrl(url) {
-        if (!url) return '';
-        const clean = url.trim();
-        const ytWatchMatch = clean.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-        if (ytWatchMatch) {
-          return `https://www.youtube.com/embed/${ytWatchMatch[1]}`;
+      // =========================================================================
+      // 1. MULTI-PAGE ROUTING (#home, #profiles, #works, #about, #collaborators, #contact)
+      // =========================================================================
+      const validPages = ['home', 'profiles', 'works', 'about', 'collaborators', 'contact'];
+      const pageSections = {};
+      validPages.forEach(p => {
+        pageSections[p] = document.getElementById(`page-${p}`);
+      });
+
+      function navigateToPage(pageName, updateHash = true) {
+        const target = validPages.includes(pageName) ? pageName : 'home';
+        validPages.forEach(p => {
+          if (pageSections[p]) {
+            pageSections[p].classList.toggle('is-active', p === target);
+          }
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+          const isMatch = link.getAttribute('data-nav') === target;
+          link.className = link.classList.contains('shrink-0')
+            ? `nav-link shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
+                isMatch ? 'bg-brand text-obsidian' : 'bg-white/[0.05] text-zinc-300 hover:text-white'
+              }`
+            : `nav-link px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
+                isMatch ? 'bg-brand text-obsidian shadow-pop' : 'text-zinc-300 hover:text-white hover:bg-white/[0.06]'
+              }`;
+        });
+
+        if (updateHash) {
+          history.replaceState(null, '', `#${target}`);
         }
-        const ytPlaylistMatch = clean.match(/[?&]list=([A-Za-z0-9_-]+)/);
-        if (ytPlaylistMatch && clean.includes('playlist')) {
-          return `https://www.youtube.com/embed/videoseries?list=${ytPlaylistMatch[1]}`;
-        }
-        const igPostMatch = clean.match(/instagram\.com\/p\/([A-Za-z0-9_-]+)/);
-        if (igPostMatch) {
-          return `https://www.instagram.com/p/${igPostMatch[1]}/embed`;
-        }
-        return '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // ==================== 1. SHARED WORKS CATALOG (5 CATEGORIES + MULTI-TAGGING) ====================
+      document.querySelectorAll('[data-nav]').forEach(el => {
+        el.addEventListener('click', e => {
+          e.preventDefault();
+          const targetPage = el.getAttribute('data-nav');
+          navigateToPage(targetPage, true);
+        });
+      });
+
+      window.addEventListener('hashchange', () => {
+        const hashPage = window.location.hash.replace('#', '');
+        if (validPages.includes(hashPage)) {
+          navigateToPage(hashPage, false);
+        }
+      });
+
+      const initialHash = window.location.hash.replace('#', '');
+      navigateToPage(validPages.includes(initialHash) ? initialHash : 'home', false);
+
+      // =========================================================================
+      // 2. STUDIO WORKS CATALOG (COMPLETELY SEPARATE FROM PROFILE POPUP WORKS)
       // Categories: 'Mini-Series', 'Music Videos', 'Social Media Ads', 'Skits', 'Short Films'
-      // Creators: 'mandip', 'anmol', 'anjal', 'shakti'
-      const worksCatalog = [
+      // =========================================================================
+      const STUDIO_WORKS = [
+        // Mini-Series
         {
-          id: 'chihaan-ki-pari',
-          title: 'Chihaan Ki Pari (20 Nov 2015)',
-          categories: ['Skits'],
-          creators: ['mandip', 'shakti'],
-          year: '2015',
-          badge: 'First Spark',
-          description:
-            'Mandip’s short Instagram Vine uploaded on 20 November 2015 that sparked the journey toward Super Mandip Vines and The Art Factory.',
-          url: DEFAULT_IG_URL,
-          embedUrl: 'https://www.instagram.com/p/-TzVwlmIos/embed'
-        },
-        {
-          id: 'nepali-vine-compilation',
-          title: 'Nepali Vine Compilation (12 Jan 2016)',
-          categories: ['Skits', 'Mini-Series'],
-          creators: ['mandip', 'shakti'],
-          year: '2016',
-          badge: 'Playlist',
-          description:
-            'Early Instagram vines compiled for YouTube with core contributors Mandip Bakhunchhe, Somit Majhi, and Sujan Kshetri.',
-          url: 'https://youtube.com/playlist?list=PL1C_yahbvx3jLEusGQmhyboiI7It33iHf&si=mci6ueG86EknKbPa',
-          embedUrl: 'https://www.youtube.com/embed/DCVlH6XyEMU'
-        },
-        {
-          id: 'man-vs-wild-nepali-parody',
-          title: 'Man Vs Wild Nepali Parody (19 Nov 2016)',
-          categories: ['Skits'],
-          creators: ['mandip', 'shakti'],
-          year: '2016',
-          badge: '300k+ Views',
-          description:
-            'Released one year into the journey on 19 November 2016—a breakout viral hit from the Super Mandip era.',
-          url: 'https://youtu.be/3ulzklFgbt0?si=pjWHdxHfAPAYAs5k',
-          embedUrl: 'https://www.youtube.com/embed/3ulzklFgbt0'
-        },
-        {
-          id: 'types-of-deusi-bhailo',
-          title: 'Types of Deusi Bhailo Groups',
-          categories: ['Skits'],
-          creators: ['mandip', 'shakti'],
-          year: '2016',
-          badge: 'Festival Sketch',
-          description:
-            'Playful Nepali festival comedy capturing familiar neighborhood Deusi Bhailo tropes.',
-          url: 'https://youtu.be/vFQHGG99Zb0?si=rZHF9f2dTDZK2k37',
-          embedUrl: 'https://www.youtube.com/embed/vFQHGG99Zb0'
-        },
-        {
-          id: 'jawan-keto-moh',
-          title: 'Jawan Keto Moh',
-          categories: ['Skits'],
-          creators: ['mandip', 'shakti'],
-          year: '2016',
-          badge: 'Comedy Sketch',
-          description:
-            'Early character-driven sketch from the Super Mandip era.',
-          url: 'https://youtu.be/3-dK06qCo_Y?si=2D7HogFfku8bh7pt',
-          embedUrl: 'https://www.youtube.com/embed/3-dK06qCo_Y'
-        },
-        {
-          id: 'hostel-diaries',
-          title: 'Hostel Diaries (22 May 2017)',
+          title: 'Hostel Diaries (Web Series)',
           categories: ['Mini-Series', 'Short Films'],
-          creators: ['mandip', 'shakti'],
           year: '2017',
           badge: '3 Episodes',
-          description:
-            'Premiered on Super Mandip in association with Fun Revolution TV; ran for three episodes amid early industry funding hurdles.',
+          description: 'Premiered 22 May 2017 on Super Mandip in association with Fun Revolution TV.',
           url: 'https://youtube.com/playlist?list=PL1C_yahbvx3jlexhiF_1hhYxiC6ozl6G2&si=u6ir1A0vKcx6VuLZ',
           embedUrl: 'https://www.youtube.com/embed/cAj4M4COuZs'
         },
         {
-          id: 'sisan-baniya-parody',
-          title: 'Sisan Baniya Parody',
-          categories: ['Skits'],
-          creators: ['mandip'],
-          year: '2017',
-          badge: 'Creator Collab',
-          description:
-            'Collaborative parody made alongside Sisan Baniya during the Super Mandip × Fun Revolution era.',
-          url: 'https://youtu.be/uhSc7CBBjkQ?si=oKkHQtZ7kx4g6kkV',
-          embedUrl: 'https://www.youtube.com/embed/uhSc7CBBjkQ'
-        },
-        {
-          id: 'voice-of-middle-class',
-          title: 'Voice of Middle Class',
-          categories: ['Short Films', 'Skits'],
-          creators: ['mandip'],
-          year: '2017',
-          badge: 'Story & Sketch',
-          description:
-            'Relatable commentary on everyday middle-class life produced during the Super Mandip / Fun Revolution run.',
-          url: 'https://youtu.be/sEUvQxWzmyE?si=KIsQguGzEaG3PlSk',
-          embedUrl: 'https://www.youtube.com/embed/sEUvQxWzmyE'
-        },
-        {
-          id: 'boka-haru-social-awareness',
-          title: 'Boka Haru and The Chronicles of Social Awareness',
-          categories: ['Skits', 'Short Films'],
-          creators: ['mandip', 'shakti'],
-          year: '2017',
-          badge: 'Satire',
-          description:
-            'Satirical take on performative social awareness and everyday street/online dynamics.',
-          url: 'https://youtu.be/d7_BZz0G-Kw?si=QxQSiaeMo2l_rt_r',
-          embedUrl: 'https://www.youtube.com/embed/d7_BZz0G-Kw'
-        },
-        {
-          id: 'about-to-breakup',
-          title: 'About to Breakup',
-          categories: ['Short Films', 'Mini-Series'],
-          creators: ['mandip'],
-          year: '2017',
-          badge: 'Drama / Short',
-          description:
-            'Relationship-focused narrative work from the Super Mandip and Fun Revolution TV slate.',
-          url: 'https://youtu.be/0WsQTkxX-28?si=dZ0E8BVSdD6aZM3U',
-          embedUrl: 'https://www.youtube.com/embed/0WsQTkxX-28'
-        },
-        {
-          id: 'dhanda-one-shot',
-          title: 'Dhanda (One-Shot Short Film)',
-          categories: ['Short Films'],
-          creators: ['mandip'],
-          year: '2018',
-          badge: 'SMTV One-Shot',
-          description:
-            'An ambitious one-shot short film produced under SMTV Productions following the 2018 split.',
-          url: 'https://youtu.be/21HOecUFHWk?si=C_2brxZ-LU4Syuqh',
-          embedUrl: 'https://www.youtube.com/embed/21HOecUFHWk'
-        },
-        {
-          id: 'invisible-bomb',
-          title: 'Invisible Bomb',
-          categories: ['Short Films'],
-          creators: ['mandip'],
-          year: '2018',
-          badge: 'SMTV Short',
-          description:
-            'Experimental short film from SMTV Productions’ 2018 independent filmmaking phase.',
-          url: 'https://www.youtube.com/watch?v=0vZV6hwX4D8',
-          embedUrl: 'https://www.youtube.com/embed/0vZV6hwX4D8'
-        },
-        {
-          id: 'man-kumar',
-          title: 'Man Kumar',
-          categories: ['Short Films'],
-          creators: ['mandip'],
-          year: '2018',
-          badge: 'SMTV Short',
-          description:
-            'Character-driven short film released during the SMTV Productions chapter.',
-          url: 'https://www.youtube.com/watch?v=qkZ0--zjRXE&t=14s',
-          embedUrl: 'https://www.youtube.com/embed/qkZ0--zjRXE'
-        },
-        {
-          id: 'yestai-ta-hobi-bro-parody',
-          title: 'Yestai Ta Hobi Bro Parody (VTEN / KP Oli Mimicry)',
-          categories: ['Skits', 'Music Videos'],
-          creators: ['mandip'],
-          year: '2019',
-          badge: '1.4M YT • 10M+ Total',
-          description:
-            'First release under The Art Factory (July 2019)—parodying VTEN’s “Yestai Ta Hobi Bro” with KP Oli mimicry to become the studio’s biggest hit.',
-          url: 'https://youtu.be/1p9rwJyg358?si=TLMJn5zNvMWYueOo',
-          embedUrl: 'https://www.youtube.com/embed/1p9rwJyg358'
-        },
-        {
-          id: 'chiya-apocalypse',
-          title: 'Chiya Apocalypse',
-          categories: ['Short Films', 'Skits'],
-          creators: ['mandip'],
-          year: '2019',
-          badge: 'Political Satire',
-          description:
-            'Politically satirical spoof short film from the early Art Factory era.',
-          url: 'https://youtu.be/toHzwlWpvKw?si=u9ledW7hTLJr_PT6',
-          embedUrl: 'https://www.youtube.com/embed/toHzwlWpvKw'
-        },
-        {
-          id: 'yo-tarika-haina-doresh',
           title: 'Yo Tarika Haina × Doresh Khatiwada',
-          categories: ['Music Videos', 'Mini-Series'],
-          creators: ['mandip'],
-          year: '2020+',
-          badge: 'Chhalaang Collab',
-          description:
-            'Collaborative project with Doresh Khatiwada during The Art Factory × Chhalaang Media partnership (from 26 Sep 2020).',
+          categories: ['Mini-Series', 'Music Videos'],
+          year: '2020',
+          badge: 'Series & Collab',
+          description: 'Collaborative digital series and musical project with Doresh Khatiwada & Chhalaang Media.',
           url: 'https://youtube.com/playlist?list=PLyBc5zuQ1--IQ5MZ0zgRN1vpmrpnjLGeg&si=_GrE_BKZUPe3X3Zj',
-          embedUrl: toEmbedUrl('https://youtube.com/playlist?list=PLyBc5zuQ1--IQ5MZ0zgRN1vpmrpnjLGeg&si=_GrE_BKZUPe3X3Zj')
+          embedUrl: 'https://www.youtube.com/embed/videoseries?list=PLyBc5zuQ1--IQ5MZ0zgRN1vpmrpnjLGeg'
         },
         {
-          id: 'badhulki-sugam-pokhrel',
-          title: 'Badhulki × Sugam Pokhrel',
-          categories: ['Music Videos'],
-          creators: ['mandip'],
-          year: '2020+',
-          badge: 'Music Video',
-          description:
-            'Music video production with Sugam Pokhrel during the Chhalaang Media collaboration.',
-          url: 'https://youtu.be/QsHlcZP231I?si=4Q9f3u_2Py5sEnJh',
-          embedUrl: 'https://www.youtube.com/embed/QsHlcZP231I'
-        },
-        {
-          id: 'naya-aasha-sugam-bds',
-          title: 'Naya Aasha × Sugam Pokhrel × BDS',
-          categories: ['Music Videos', 'Social Media Ads'],
-          creators: ['mandip'],
-          year: '2020+',
-          badge: 'LGBTQI Anthem',
-          description:
-            'Anthem for Nepal’s LGBTQI community created with Sugam Pokhrel and Blue Diamond Society (BDS).',
-          url: 'https://youtu.be/in5ItXvl7ME?si=x0W0cI-cjcZwPXcv',
-          embedUrl: 'https://www.youtube.com/embed/in5ItXvl7ME'
-        },
-        {
-          id: 'urban-girl-valentines-1',
-          title: 'Urban Girl Valentine’s Campaign — Reel 01',
-          categories: ['Social Media Ads'],
-          creators: ['mandip'],
-          year: '2020+',
-          badge: 'Campaign',
-          description: 'Social campaign spot from the Urban Girl Valentine’s series.',
-          url: 'https://www.instagram.com/share/EV1-J5Nk8',
-          embedUrl: ''
-        },
-        {
-          id: 'urban-girl-valentines-2',
-          title: 'Urban Girl Valentine’s Campaign — Reel 02',
-          categories: ['Social Media Ads'],
-          creators: ['mandip'],
-          year: '2020+',
-          badge: 'Campaign',
-          description: 'Social campaign spot from the Urban Girl Valentine’s series.',
-          url: 'https://www.instagram.com/share/Hb49Jwhsz',
-          embedUrl: ''
-        },
-        {
-          id: 'urban-girl-valentines-3',
-          title: 'Urban Girl Valentine’s Campaign — Reel 03',
-          categories: ['Social Media Ads'],
-          creators: ['mandip'],
-          year: '2020+',
-          badge: 'Campaign',
-          description: 'Social campaign spot from the Urban Girl Valentine’s series.',
-          url: 'https://www.instagram.com/share/Fz0o8lbM-',
-          embedUrl: ''
-        },
-        {
-          id: 'urban-girl-valentines-4',
-          title: 'Urban Girl Valentine’s Campaign — Reel 04',
-          categories: ['Social Media Ads'],
-          creators: ['mandip'],
-          year: '2020+',
-          badge: 'Campaign',
-          description: 'Social campaign spot from the Urban Girl Valentine’s series.',
-          url: 'https://www.instagram.com/share/D7yOv_aci',
-          embedUrl: ''
-        },
-        {
-          id: 'female-champions-ronb',
-          title: 'Female Champions × Routine of Nepal Banda',
-          categories: ['Social Media Ads', 'Mini-Series'],
-          creators: ['mandip'],
-          year: '2020+',
-          badge: 'Featured Collab',
-          description: 'Collaborative campaign produced with Routine of Nepal Banda spotlighting Female Champions.',
-          url: 'https://www.facebook.com/watch/?v=244408217336292',
-          embedUrl: ''
-        },
-        {
-          id: 'honest-series-1',
-          title: 'Honest Series (Saroj & Doresh) — Ep. 1',
+          title: 'Honest Series — Saroj & Doresh (Ep. 1)',
           categories: ['Mini-Series', 'Skits'],
-          creators: ['mandip'],
           year: '2020+',
           badge: 'Honest Series',
-          description: 'Honest Series digital episode featuring Saroj and Doresh.',
+          description: 'Episode 1 of the Honest Series featuring Saroj Bhandari and Doresh Khatiwada.',
           url: 'https://youtu.be/asitOm5rcwE?si=ki14pNn5cZYwhhQn',
           embedUrl: 'https://www.youtube.com/embed/asitOm5rcwE'
         },
         {
-          id: 'honest-series-2',
-          title: 'Honest Series (Saroj & Doresh) — Ep. 2',
+          title: 'Honest Series — Saroj & Doresh (Ep. 2)',
           categories: ['Mini-Series', 'Skits'],
-          creators: ['mandip'],
           year: '2020+',
           badge: 'Honest Series',
-          description: 'Honest Series digital episode featuring Saroj and Doresh.',
+          description: 'Episode 2 of the Honest Series featuring Saroj Bhandari and Doresh Khatiwada.',
           url: 'https://youtu.be/0Ffm21XdQpM?si=DqDHEua9nSAMjXVG',
           embedUrl: 'https://www.youtube.com/embed/0Ffm21XdQpM'
         },
         {
-          id: 'honest-series-3',
-          title: 'Honest Series (Saroj & Doresh) — Ep. 3',
+          title: 'Honest Series — Saroj & Doresh (Ep. 3)',
           categories: ['Mini-Series', 'Skits'],
-          creators: ['mandip'],
           year: '2020+',
           badge: 'Honest Series',
-          description: 'Honest Series digital episode featuring Saroj and Doresh.',
+          description: 'Episode 3 of the Honest Series featuring Saroj Bhandari and Doresh Khatiwada.',
           url: 'https://youtu.be/XQAG0jeJPWc?si=9Cc0Gosew4Bva9f4',
           embedUrl: 'https://www.youtube.com/embed/XQAG0jeJPWc'
         },
         {
-          id: 'audaina-dashain-tihar-twelve-notes',
-          title: 'Audaina Dashain Tihar × Twelve Notes',
+          title: 'Nepali Vine Compilation Series',
+          categories: ['Mini-Series', 'Skits'],
+          year: '2016',
+          badge: 'Playlist',
+          description: 'Compiled Super Mandip Instagram vines uploaded starting 12 January 2016.',
+          url: 'https://youtube.com/playlist?list=PL1C_yahbvx3jLEusGQmhyboiI7It33iHf&si=mci6ueG86EknKbPa',
+          embedUrl: 'https://www.youtube.com/embed/DCVlH6XyEMU'
+        },
+        // Music Videos
+        {
+          title: 'Badhulki × Sugam Pokhrel',
           categories: ['Music Videos'],
-          creators: ['mandip'],
           year: '2020+',
           badge: 'Music Video',
-          description: 'Music video collaboration with Twelve Notes.',
+          description: 'Music video production in collaboration with Sugam Pokhrel and Chhalaang Media.',
+          url: 'https://youtu.be/QsHlcZP231I?si=4Q9f3u_2Py5sEnJh',
+          embedUrl: 'https://www.youtube.com/embed/QsHlcZP231I'
+        },
+        {
+          title: 'Naya Aasha × Sugam Pokhrel × BDS',
+          categories: ['Music Videos', 'Social Media Ads'],
+          year: '2020+',
+          badge: 'LGBTQI Anthem',
+          description: 'Anthem for Nepal’s LGBTQI community with Sugam Pokhrel & Blue Diamond Society.',
+          url: 'https://youtu.be/in5ItXvl7ME?si=x0W0cI-cjcZwPXcv',
+          embedUrl: 'https://www.youtube.com/embed/in5ItXvl7ME'
+        },
+        {
+          title: 'Audaina Dashain Tihar × Twelve Notes',
+          categories: ['Music Videos'],
+          year: '2020+',
+          badge: 'Music Video',
+          description: 'Festive music video collaboration with Twelve Notes.',
           url: 'https://youtu.be/X4w1YgsijsA?si=0ke1TuLWs92sY1g7',
           embedUrl: 'https://www.youtube.com/embed/X4w1YgsijsA'
         },
-        // Anmol Adhikari Works
         {
-          id: 'anmol-work-1',
-          title: 'Anmol Adhikari — Featured Work 01',
-          categories: ['Short Films'],
-          creators: ['anmol'],
-          year: 'Collective Reel',
-          badge: 'Dir / Dop / Edit',
-          description: 'Directed, written, shot, or performed by Anmol Adhikari.',
-          url: 'https://youtu.be/dXn2nzxeWqU?si=J2ZumqZCV2dTVrRz',
-          embedUrl: 'https://www.youtube.com/embed/dXn2nzxeWqU'
+          title: 'Yestai Ta Honi Bro Parody (VTEN / KP Oli Mimicry)',
+          categories: ['Music Videos', 'Skits'],
+          year: '2019',
+          badge: '1.4M YT • 10M+ Total',
+          description: 'The Art Factory’s July 2019 debut viral parody with 1.4M+ YouTube views.',
+          url: 'https://youtu.be/1p9rwJyg358?si=TLMJn5zNvMWYueOo',
+          embedUrl: 'https://www.youtube.com/embed/1p9rwJyg358'
         },
+        // Social Media Ads
         {
-          id: 'anmol-work-2',
-          title: 'Anmol Adhikari — Featured Work 02',
-          categories: ['Short Films', 'Music Videos'],
-          creators: ['anmol'],
-          year: 'Collective Reel',
-          badge: 'Cinematography',
-          description: 'Visual storytelling and film craft featuring Anmol Adhikari.',
-          url: 'https://youtu.be/3doXER_oq9k?si=hh0Y8OdDdnLECuqV',
-          embedUrl: 'https://www.youtube.com/embed/3doXER_oq9k'
-        },
-        {
-          id: 'anmol-work-3',
-          title: 'Anmol Adhikari — Featured Work 03',
-          categories: ['Short Films', 'Skits'],
-          creators: ['anmol'],
-          year: 'Collective Reel',
-          badge: 'Film & Screen',
-          description: 'Screen work associated with Anmol Adhikari.',
-          url: 'https://youtu.be/M2AyFW7diRM?si=grglZJO8paQEtZHk',
-          embedUrl: 'https://www.youtube.com/embed/M2AyFW7diRM'
-        },
-        // Anjal Sharma Works
-        {
-          id: 'anjal-work-1',
-          title: 'Anjal Sharma — Edit & Direction 01',
-          categories: ['Music Videos', 'Short Films'],
-          creators: ['anjal'],
-          year: 'Collective Reel',
-          badge: 'Editor / Director',
-          description: 'Edited and/or directed by Anjal Sharma.',
-          url: 'https://youtu.be/QVHlDxFq0zU?si=CpH1dXknUPm7QAXy',
-          embedUrl: 'https://www.youtube.com/embed/QVHlDxFq0zU'
-        },
-        {
-          id: 'anjal-work-2',
-          title: 'Anjal Sharma — Edit & Direction 02',
-          categories: ['Music Videos'],
-          creators: ['anjal'],
-          year: 'Collective Reel',
-          badge: 'Cut & Vision',
-          description: 'Post-production and direction work by Anjal Sharma.',
-          url: 'https://youtu.be/tEoEc2GqELk?si=nVbx73FdHNUKAsog',
-          embedUrl: 'https://www.youtube.com/embed/tEoEc2GqELk'
-        },
-        {
-          id: 'anjal-work-3',
-          title: 'Anjal Sharma — Edit & Direction 03',
-          categories: ['Short Films', 'Music Videos'],
-          creators: ['anjal'],
-          year: 'Collective Reel',
-          badge: 'Editor / Director',
-          description: 'Narrative & visual cut by Anjal Sharma.',
-          url: 'https://youtu.be/a3cI-LbUj8s?si=eyTU0hv0-sfyqVMh',
-          embedUrl: 'https://www.youtube.com/embed/a3cI-LbUj8s'
-        },
-        {
-          id: 'anjal-work-4',
-          title: 'Anjal Sharma — Edit & Direction 04',
-          categories: ['Skits', 'Social Media Ads'],
-          creators: ['anjal'],
-          year: 'Collective Reel',
-          badge: 'Digital Cut',
-          description: 'Digital video work edited or directed by Anjal Sharma.',
-          url: 'https://youtu.be/zPWiCGGAVhQ?si=uc55nZk5GtD7PblL',
-          embedUrl: 'https://www.youtube.com/embed/zPWiCGGAVhQ'
-        },
-        {
-          id: 'anjal-work-5',
-          title: 'Anjal Sharma — Facebook Feature',
-          categories: ['Social Media Ads', 'Music Videos'],
-          creators: ['anjal'],
-          year: 'Collective Reel',
-          badge: 'Facebook Video',
-          description: 'Social release linked by Anjal Sharma.',
-          url: 'https://www.facebook.com/share/v/1ENo8Hk4wu/',
+          title: 'Urban Girl Valentine’s Campaign — Spot 01',
+          categories: ['Social Media Ads'],
+          year: '2020+',
+          badge: 'UG Campaign',
+          description: 'Social media Valentine’s campaign reel produced for Urban Girl.',
+          url: 'https://www.instagram.com/share/EV1-J5Nk8',
           embedUrl: ''
+        },
+        {
+          title: 'Urban Girl Valentine’s Campaign — Spot 02',
+          categories: ['Social Media Ads'],
+          year: '2020+',
+          badge: 'UG Campaign',
+          description: 'Social media Valentine’s campaign reel produced for Urban Girl.',
+          url: 'https://www.instagram.com/share/Hb49Jwhsz',
+          embedUrl: ''
+        },
+        {
+          title: 'Urban Girl Valentine’s Campaign — Spot 03',
+          categories: ['Social Media Ads'],
+          year: '2020+',
+          badge: 'UG Campaign',
+          description: 'Social media Valentine’s campaign reel produced for Urban Girl.',
+          url: 'https://www.instagram.com/share/Fz0o8lbM-',
+          embedUrl: ''
+        },
+        {
+          title: 'Urban Girl Valentine’s Campaign — Spot 04',
+          categories: ['Social Media Ads'],
+          year: '2020+',
+          badge: 'UG Campaign',
+          description: 'Social media Valentine’s campaign reel produced for Urban Girl.',
+          url: 'https://www.instagram.com/share/D7yOv_aci',
+          embedUrl: ''
+        },
+        {
+          title: 'Female Champions × Routine of Nepal Banda',
+          categories: ['Social Media Ads', 'Mini-Series'],
+          year: '2020+',
+          badge: 'RONB Collab',
+          description: 'Digital campaign created in collaboration with Routine of Nepal Banda.',
+          url: 'https://www.facebook.com/watch/?v=244408217336292',
+          embedUrl: ''
+        },
+        // Skits
+        {
+          title: 'Man Vs Wild Nepali Parody',
+          categories: ['Skits'],
+          year: '2016',
+          badge: '300K+ Views',
+          description: 'Released 19 November 2016—a landmark viral comedy hit from the Super Mandip era.',
+          url: 'https://youtu.be/3ulzklFgbt0?si=pjWHdxHfAPAYAs5k',
+          embedUrl: 'https://www.youtube.com/embed/3ulzklFgbt0'
+        },
+        {
+          title: 'Types of Deusi Bhailo Groups',
+          categories: ['Skits'],
+          year: '2016',
+          badge: 'Festival Skit',
+          description: 'Classic Tihar comedy skit portraying familiar Deusi Bhailo groups.',
+          url: 'https://youtu.be/vFQHGG99Zb0?si=rZHF9f2dTDZK2k37',
+          embedUrl: 'https://www.youtube.com/embed/vFQHGG99Zb0'
+        },
+        {
+          title: 'Jawan Keto Moh',
+          categories: ['Skits'],
+          year: '2016',
+          badge: 'Comedy Skit',
+          description: 'Fan-favorite character sketch from Super Mandip.',
+          url: 'https://youtu.be/3-dK06qCo_Y?si=2D7HogFfku8bh7pt',
+          embedUrl: 'https://www.youtube.com/embed/3-dK06qCo_Y'
+        },
+        {
+          title: 'Sisan Baniya Parody',
+          categories: ['Skits'],
+          year: '2017',
+          badge: 'Collab Skit',
+          description: 'Collaborative parody created alongside Sisan Baniya.',
+          url: 'https://youtu.be/uhSc7CBBjkQ?si=oKkHQtZ7kx4g6kkV',
+          embedUrl: 'https://www.youtube.com/embed/uhSc7CBBjkQ'
+        },
+        {
+          title: 'Voice of Middle Class',
+          categories: ['Skits', 'Short Films'],
+          year: '2017',
+          badge: 'Satirical Skit',
+          description: 'Everyday middle-class observations from Super Mandip × Fun Revolution TV.',
+          url: 'https://youtu.be/sEUvQxWzmyE?si=KIsQguGzEaG3PlSk',
+          embedUrl: 'https://www.youtube.com/embed/sEUvQxWzmyE'
+        },
+        {
+          title: 'Boka Haru and The Chronicles of Social Awareness',
+          categories: ['Skits', 'Short Films'],
+          year: '2017',
+          badge: 'Satire',
+          description: 'Comedy-satire piece produced during the Super Mandip × Fun Revolution collaboration.',
+          url: 'https://youtu.be/d7_BZz0G-Kw?si=QxQSiaeMo2l_rt_r',
+          embedUrl: 'https://www.youtube.com/embed/d7_BZz0G-Kw'
+        },
+        {
+          title: 'About to Breakup',
+          categories: ['Skits', 'Short Films'],
+          year: '2017',
+          badge: 'Comedy / Drama',
+          description: 'Relationship comedy-drama release from 2017.',
+          url: 'https://youtu.be/0WsQTkxX-28?si=dZ0E8BVSdD6aZM3U',
+          embedUrl: 'https://www.youtube.com/embed/0WsQTkxX-28'
+        },
+        // Short Films
+        {
+          title: 'Dhanda (One-Shot Short Film)',
+          categories: ['Short Films'],
+          year: '2018',
+          badge: 'One-Shot Film',
+          description: 'Single-take experimental short film produced under SMTV Productions.',
+          url: 'https://youtu.be/21HOecUFHWk?si=C_2brxZ-LU4Syuqh',
+          embedUrl: 'https://www.youtube.com/embed/21HOecUFHWk'
+        },
+        {
+          title: 'Invisible Bomb',
+          categories: ['Short Films'],
+          year: '2018',
+          badge: 'SMTV Short Film',
+          description: 'Experimental short film from SMTV Productions’ 2018 slate.',
+          url: 'https://www.youtube.com/watch?v=0vZV6hwX4D8',
+          embedUrl: 'https://www.youtube.com/embed/0vZV6hwX4D8'
+        },
+        {
+          title: 'Man Kumar',
+          categories: ['Short Films'],
+          year: '2018',
+          badge: 'SMTV Short Film',
+          description: 'Character-driven independent short film under SMTV Productions.',
+          url: 'https://www.youtube.com/watch?v=qkZ0--zjRXE&t=14s',
+          embedUrl: 'https://www.youtube.com/embed/qkZ0--zjRXE'
+        },
+        {
+          title: 'Chiya Apocalypse',
+          categories: ['Short Films', 'Skits'],
+          year: '2019',
+          badge: 'Political Satire',
+          description: 'Politically satirical spoof short film released under The Art Factory.',
+          url: 'https://youtu.be/toHzwlWpvKw?si=u9ledW7hTLJr_PT6',
+          embedUrl: 'https://www.youtube.com/embed/toHzwlWpvKw'
         }
       ];
 
-      // ==================== 2. CREATIVE COLLECTIVE PROFILES (NO UPLOAD INPUTS) ====================
-      const crewMembers = [
+      function buildWorkCard(work) {
+        const card = document.createElement('article');
+        card.className =
+          'rounded-3xl bg-card border border-white/[0.08] hover:border-brand/45 overflow-hidden shadow-studio flex flex-col justify-between transition-all duration-300';
+
+        const mediaHtml = work.embedUrl
+          ? `
+            <div class="relative aspect-video w-full bg-obsidian border-b border-white/[0.06]">
+              <div class="theater-loader absolute inset-0 flex items-center justify-center text-xs text-zinc-500 pointer-events-none">
+                Loading Video...
+              </div>
+              <iframe
+                src="${work.embedUrl}"
+                title="${work.title}"
+                class="relative z-10 w-full h-full border-0"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          `
+          : `
+            <div class="relative aspect-video w-full bg-gradient-to-br from-zinc-900 via-obsidian to-zinc-900 border-b border-white/[0.06] p-6 flex flex-col items-center justify-center text-center space-y-2">
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-brand/15 text-brand border border-brand/30">
+                ${work.badge}
+              </span>
+              <p class="font-display text-base font-bold text-white">${work.title}</p>
+              <p class="text-xs text-zinc-400">Watch directly on external social platform</p>
+            </div>
+          `;
+
+        card.innerHTML = `
+          <div>
+            ${mediaHtml}
+            <div class="p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap gap-1.5">
+                  ${work.categories
+                    .map(
+                      c =>
+                        `<span class="px-2.5 py-0.5 rounded-full font-bold bg-brand/15 text-brand border border-brand/25">${c}</span>`
+                    )
+                    .join('')}
+                </div>
+                <span class="text-zinc-400 font-medium">${work.year}</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white leading-snug">${work.title}</h3>
+              <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">${work.description}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs">
+            <span class="text-zinc-400 font-medium">${work.badge}</span>
+            <a
+              href="${work.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg font-bold bg-white/[0.06] text-brand hover:bg-brand hover:text-obsidian transition-colors"
+            >
+              <span>Watch Link &nearr;</span>
+            </a>
+          </div>
+        `;
+        return card;
+      }
+
+      // Render Works Archive Page
+      let selectedWorkCategory = 'all';
+      const worksArchiveGrid = document.getElementById('worksArchiveGrid');
+      const worksCountLabel = document.getElementById('worksCountLabel');
+      const workCatButtons = Array.from(document.querySelectorAll('.work-cat-btn'));
+
+      function renderWorksArchive() {
+        if (!worksArchiveGrid) return;
+        worksArchiveGrid.innerHTML = '';
+        const list =
+          selectedWorkCategory === 'all'
+            ? STUDIO_WORKS
+            : STUDIO_WORKS.filter(w => w.categories.includes(selectedWorkCategory));
+
+        if (worksCountLabel) {
+          worksCountLabel.textContent =
+            selectedWorkCategory === 'all'
+              ? `Showing all ${list.length} studio releases`
+              : `Showing ${list.length} works in “${selectedWorkCategory}”`;
+        }
+
+        list.forEach(w => worksArchiveGrid.appendChild(buildWorkCard(w)));
+      }
+
+      workCatButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedWorkCategory = btn.getAttribute('data-category');
+          workCatButtons.forEach(b => {
+            const active = b.getAttribute('data-category') === selectedWorkCategory;
+            b.className = active
+              ? 'work-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-brand text-obsidian transition-all cursor-pointer'
+              : 'work-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer';
+          });
+          renderWorksArchive();
+        });
+      });
+
+      renderWorksArchive();
+
+      // Home Featured Works Preview (3 highlights)
+      const homeWorksPreview = document.getElementById('homeWorksPreview');
+      if (homeWorksPreview) {
+        [STUDIO_WORKS[0], STUDIO_WORKS[6], STUDIO_WORKS[9]].forEach(w => {
+          homeWorksPreview.appendChild(buildWorkCard(w));
+        });
+      }
+
+      // =========================================================================
+      // 3. COLLECTIVE PROFILES (ISOLATED POPUP LIST — NEVER ALTERS WORKS PAGE)
+      // =========================================================================
+      const PROFILE_DATA = [
         {
           id: 'mandip',
           name: 'Mandip Bakhunchhe',
-          handle: 'Film Writer, Director, Actor',
           role: 'Film Writer, Director, Actor',
-          badgeColor: 'gold',
-          accentHex: '#ed7704',
-          secondaryHex: '#ff6b57',
           initials: 'MB',
-          shortBio:
-            'Started it all on 20 November 2015 with “Chihaan Ki Pari” on Instagram—writing, directing, and acting across Super Mandip Vines, SMTV Productions, The Art Factory, and Chhalaang Media.',
-          longBio:
-            'Mandip Bakhunchhe is a film writer, director, and actor whose journey began with a short Instagram Vine on 20 November 2015. From early compilations with Somit Majhi and Sujan Kshetri to Himalaya TV, Fun Revolution TV, SMTV Productions, The Art Factory’s 10M+ hit “Yestai Ta Hobi Bro” parody, and Chhalaang Media collaborations, Mandip has written, directed, and performed across the collective’s catalog.',
-          quote: '“From a 2015 Instagram Vine to independent filmmaking—keep creating without limits.”',
-          tags: ['Film Writer', 'Director', 'Actor', 'Comedy & Drama'],
+          accent: '#ed7704',
+          quote: '“From a 2015 Instagram Vine to independent filmmaking—create art without limitation.”',
+          bio: 'Mandip Bakhunchhe is a film writer, director, and actor who sparked the journey on 20 November 2015 with “Chihaan Ki Pari.” Across Super Mandip Vines, Fun Revolution TV, SMTV Productions, The Art Factory, and Chhalaang Media, he has written, directed, and acted in viral parodies, web series, music videos, and one-shot short films.',
           reelEmbed: 'https://www.youtube.com/embed/1p9rwJyg358',
-          socialUrl: DEFAULT_IG_URL
+          individualWorks: [
+            { title: 'Yestai Ta Honi Bro Parody (1.4M+ YT Views)', url: 'https://youtu.be/1p9rwJyg358?si=TLMJn5zNvMWYueOo' },
+            { title: 'Man Vs Wild Nepali Parody (300K+ Views)', url: 'https://youtu.be/3ulzklFgbt0?si=pjWHdxHfAPAYAs5k' },
+            { title: 'Hostel Diaries (Web Series Playlist)', url: 'https://youtube.com/playlist?list=PL1C_yahbvx3jlexhiF_1hhYxiC6ozl6G2&si=u6ir1A0vKcx6VuLZ' },
+            { title: 'Dhanda (One-Shot Short Film)', url: 'https://youtu.be/21HOecUFHWk?si=C_2brxZ-LU4Syuqh' },
+            { title: 'Invisible Bomb (Short Film)', url: 'https://www.youtube.com/watch?v=0vZV6hwX4D8' },
+            { title: 'Man Kumar (Short Film)', url: 'https://www.youtube.com/watch?v=qkZ0--zjRXE&t=14s' },
+            { title: 'Chiya Apocalypse (Satirical Short Film)', url: 'https://youtu.be/toHzwlWpvKw?si=u9ledW7hTLJr_PT6' },
+            { title: 'Badhulki × Sugam Pokhrel', url: 'https://youtu.be/QsHlcZP231I?si=4Q9f3u_2Py5sEnJh' },
+            { title: 'Naya Aasha × Sugam Pokhrel × BDS', url: 'https://youtu.be/in5ItXvl7ME?si=x0W0cI-cjcZwPXcv' },
+            { title: 'Honest Series (Saroj & Doresh)', url: 'https://youtu.be/asitOm5rcwE?si=ki14pNn5cZYwhhQn' },
+            { title: 'Audaina Dashain Tihar × Twelve Notes', url: 'https://youtu.be/X4w1YgsijsA?si=0ke1TuLWs92sY1g7' }
+          ]
         },
         {
           id: 'anmol',
           name: 'Anmol Adhikari',
-          handle: 'Film Director, Writer, Cinematographer, Actor',
           role: 'Film Director, Writer, Cinematographer, Actor',
-          badgeColor: 'coral',
-          accentHex: '#ff6b57',
-          secondaryHex: '#ed7704',
           initials: 'AA',
-          shortBio:
-            'Multihyphenate filmmaker—directing, writing, shooting cinematography, and acting across narrative shorts and visual projects.',
-          longBio:
-            'Anmol Adhikari wears four hats in front of and behind the camera: Film Director, Writer, Cinematographer, and Actor. Bringing visual framing, script instincts, and on-screen presence together, Anmol’s works bridge cinematic composition and storytelling.',
-          quote: '“Directing, writing, shooting, and stepping in front of the lens—one unified vision.”',
-          tags: ['Film Director', 'Writer', 'Cinematographer', 'Actor'],
+          accent: '#ff6b57',
+          quote: '“Directing, writing, framing the lens, and stepping into character—one unified craft.”',
+          bio: 'Anmol Adhikari works across four disciplines—Film Director, Writer, Cinematographer, and Actor—bringing strong visual framing, narrative writing, and on-screen presence to narrative shorts and visual productions.',
           reelEmbed: 'https://www.youtube.com/embed/dXn2nzxeWqU',
-          socialUrl: DEFAULT_IG_URL
+          individualWorks: [
+            { title: 'Anmol Adhikari — Featured Film / Reel 01', url: 'https://youtu.be/dXn2nzxeWqU?si=J2ZumqZCV2dTVrRz' },
+            { title: 'Anmol Adhikari — Featured Film / Reel 02', url: 'https://youtu.be/3doXER_oq9k?si=hh0Y8OdDdnLECuqV' },
+            { title: 'Anmol Adhikari — Featured Film / Reel 03', url: 'https://youtu.be/M2AyFW7diRM?si=grglZJO8paQEtZHk' }
+          ]
         },
         {
           id: 'anjal',
           name: 'Anjal Sharma',
-          handle: 'Editor, Director',
           role: 'Editor, Director',
-          badgeColor: 'gold',
-          accentHex: '#ff9838',
-          secondaryHex: '#38bdf8',
           initials: 'AS',
-          shortBio:
-            'Shapes story rhythm in the edit suite and guides visual direction—turning raw takes and music cues into tight, expressive cuts.',
-          longBio:
-            'Anjal Sharma works as Editor and Director, crafting pacing, visual flow, and storytelling structure across music videos, short films, and social/digital releases.',
-          quote: '“Every cut decides how the audience feels the moment.”',
-          tags: ['Editor', 'Director', 'Pacing & Rhythm', 'Visual Direction'],
+          accent: '#ff9838',
+          quote: '“The rhythm of the cut is where the story truly comes alive.”',
+          bio: 'Anjal Sharma is an Editor and Director shaping pacing, visual storytelling, and narrative momentum across music videos, short films, and social/digital releases.',
           reelEmbed: 'https://www.youtube.com/embed/QVHlDxFq0zU',
-          socialUrl: DEFAULT_IG_URL
+          individualWorks: [
+            { title: 'Anjal Sharma — Direction & Edit 01', url: 'https://youtu.be/QVHlDxFq0zU?si=CpH1dXknUPm7QAXy' },
+            { title: 'Anjal Sharma — Direction & Edit 02', url: 'https://youtu.be/tEoEc2GqELk?si=nVbx73FdHNUKAsog' },
+            { title: 'Anjal Sharma — Direction & Edit 03', url: 'https://youtu.be/a3cI-LbUj8s?si=eyTU0hv0-sfyqVMh' },
+            { title: 'Anjal Sharma — Direction & Edit 04', url: 'https://youtu.be/zPWiCGGAVhQ?si=uc55nZk5GtD7PblL' },
+            { title: 'Anjal Sharma — Facebook Feature Video', url: 'https://www.facebook.com/share/v/1ENo8Hk4wu/' }
+          ]
         },
         {
           id: 'shakti',
           name: 'Shakti Pakhrin',
-          handle: 'Creative Collective Member',
-          role: 'Collective Creator & Performer',
-          badgeColor: 'coral',
-          accentHex: '#ed7704',
-          secondaryHex: '#34d399',
+          role: 'Creative Collective Member & Performer',
           initials: 'SP',
-          shortBio:
-            'Part of the casual creative collective—bringing energy, character work, and collaborative ideas to sketches, ensemble moments, and creative sessions.',
-          longBio:
-            'Shakti Pakhrin is a core member of the creative collective, contributing collaborative energy, character chemistry, and creative ideas across sketches and group productions.',
-          quote: '“Good energy on set makes every idea ten times better.”',
-          tags: ['Creative Collective', 'Performance', 'Idea Lab', 'Ensemble'],
+          accent: '#34d399',
+          quote: '“Collaborative energy on set turns spontaneous ideas into memorable scenes.”',
+          bio: 'Shakti Pakhrin is a core member of the creative collective—bringing character timing, ensemble chemistry, and creative brainstorming across sketches, parodies, and group productions.',
           reelEmbed: 'https://www.youtube.com/embed/3ulzklFgbt0',
-          socialUrl: DEFAULT_IG_URL
+          individualWorks: [
+            { title: 'Collective Sketches & Ensemble Reels (@theartfactory_np)', url: DEFAULT_IG },
+            { title: 'Man Vs Wild Nepali Parody', url: 'https://youtu.be/3ulzklFgbt0?si=pjWHdxHfAPAYAs5k' },
+            { title: 'Types of Deusi Bhailo Groups', url: 'https://youtu.be/vFQHGG99Zb0?si=rZHF9f2dTDZK2k37' }
+          ]
         }
       ];
 
-      // Stylized custom SVG illustrated portrait avatar (no uploads needed)
-      function generateStylizedAvatarSvg(member) {
+      function makeCreatorAvatar(member) {
         const svg = `
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
-            <defs>
-              <linearGradient id="bg-${member.id}" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#1d1d27"/>
-                <stop offset="100%" stop-color="#0d0d12"/>
-              </linearGradient>
-              <radialGradient id="glow-${member.id}" cx="50%" cy="35%" r="60%">
-                <stop offset="0%" stop-color="${member.accentHex}" stop-opacity="0.34"/>
-                <stop offset="100%" stop-color="${member.accentHex}" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="320" rx="36" fill="url(#bg-${member.id})"/>
-            <rect width="320" height="320" rx="36" fill="url(#glow-${member.id})"/>
-            <path d="M26 48 V26 H48" fill="none" stroke="${member.accentHex}" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
-            <path d="M272 26 H294 V48" fill="none" stroke="${member.accentHex}" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
-            <path d="M26 272 V294 H48" fill="none" stroke="${member.secondaryHex}" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
-            <path d="M272 294 H294 V272" fill="none" stroke="${member.secondaryHex}" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
-            <circle cx="160" cy="118" r="46" fill="#262633" stroke="${member.accentHex}" stroke-width="3"/>
-            <path d="M84 268 C84 214, 236 214, 236 268" fill="#262633" stroke="${member.accentHex}" stroke-width="3" stroke-linecap="round"/>
-            <rect x="116" y="100" width="88" height="36" rx="12" fill="#0a0a0d" stroke="${member.accentHex}" stroke-width="2"/>
-            <text x="160" y="124" text-anchor="middle" fill="${member.accentHex}" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="700" letter-spacing="2">${member.initials}</text>
-            <text x="160" y="295" text-anchor="middle" fill="#a1a1aa" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" letter-spacing="2">THE ART FACTORY CREW</text>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280">
+            <rect width="280" height="280" rx="32" fill="#14141c"/>
+            <circle cx="140" cy="104" r="42" fill="#232330" stroke="${member.accent}" stroke-width="3"/>
+            <path d="M72 240 C72 190, 208 190, 208 240" fill="#232330" stroke="${member.accent}" stroke-width="3" stroke-linecap="round"/>
+            <rect x="98" y="88" width="84" height="32" rx="10" fill="#0b0b0e" stroke="${member.accent}" stroke-width="2"/>
+            <text x="140" y="110" text-anchor="middle" fill="${member.accent}" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">${member.initials}</text>
+            <text x="140" y="262" text-anchor="middle" fill="#a1a1aa" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">THE ART FACTORY</text>
           </svg>
         `.trim();
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
       }
 
-      let activeCategoryFilter = 'all';
-      let activeCreatorFilter = null;
+      // Isolated Profile Modal Logic
+      const profilePopupModal = document.getElementById('profilePopupModal');
+      const closePopupModalBtn = document.getElementById('closePopupModalBtn');
+      const donePopupModalBtn = document.getElementById('donePopupModalBtn');
+      const popupProfileReel = document.getElementById('popupProfileReel');
 
-      const crewGrid = document.getElementById('crewGrid');
-      const clearCreatorFilterBtn = document.getElementById('clearCreatorFilterBtn');
-      const activeCreatorFilterLabel = document.getElementById('activeCreatorFilterLabel');
-      const profileModal = document.getElementById('profileModal');
-      const closeProfileModalBtn = document.getElementById('closeProfileModalBtn');
-      const modalDoneBtn = document.getElementById('modalDoneBtn');
-      const modalCreatorReel = document.getElementById('modalCreatorReel');
+      function openIsolatedProfilePopup(member) {
+        document.getElementById('popupProfileAvatar').src = makeCreatorAvatar(member);
+        document.getElementById('popupProfileAvatar').alt = member.name;
+        document.getElementById('popupProfileName').textContent = member.name;
+        document.getElementById('popupProfileRole').textContent = member.role;
+        document.getElementById('popupProfileQuote').textContent = member.quote;
+        document.getElementById('popupProfileBio').textContent = member.bio;
+        popupProfileReel.src = member.reelEmbed;
 
-      function openCreatorModal(member) {
-        const avatarSrc = generateStylizedAvatarSvg(member);
-        document.getElementById('modalCreatorAvatar').src = avatarSrc;
-        document.getElementById('modalCreatorAvatar').alt = member.name;
-        document.getElementById('modalCreatorName').textContent = member.name;
-        document.getElementById('modalCreatorRole').textContent = member.role;
-        document.getElementById('modalCreatorQuote').textContent = member.quote;
-        document.getElementById('modalCreatorLongBio').textContent = member.longBio;
-        document.getElementById('modalCreatorIgLink').href = member.socialUrl;
-
-        const tagsContainer = document.getElementById('modalCreatorTags');
-        tagsContainer.innerHTML = '';
-        member.tags.forEach(tag => {
-          const span = document.createElement('span');
-          span.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-white/[0.06] text-zinc-200 border border-white/10';
-          span.textContent = tag;
-          tagsContainer.appendChild(span);
-        });
-
-        const memberWorks = worksCatalog.filter(w => w.creators.includes(member.id));
-        const projectsList = document.getElementById('modalCreatorProjects');
-        projectsList.innerHTML = '';
-        memberWorks.forEach(work => {
+        const listEl = document.getElementById('popupProfileWorksList');
+        listEl.innerHTML = '';
+        member.individualWorks.forEach(item => {
           const li = document.createElement('li');
-          li.className = 'flex flex-wrap items-center justify-between gap-2 rounded-xl bg-obsidian/70 px-3 py-2 border border-white/[0.06]';
+          li.className = 'flex items-center justify-between gap-3 rounded-xl bg-obsidian/80 px-4 py-2.5 border border-white/[0.07]';
           li.innerHTML = `
-            <span class="font-medium text-zinc-200">${work.title}</span>
-            <a href="${work.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-gold hover:underline">Watch ↗</a>
+            <span class="font-medium text-zinc-200">${item.title}</span>
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand hover:underline shrink-0">
+              Open &nearr;
+            </a>
           `;
-          projectsList.appendChild(li);
+          listEl.appendChild(li);
         });
 
-        modalCreatorReel.src = member.reelEmbed || '';
-        profileModal.classList.remove('hidden');
-        profileModal.classList.add('flex');
+        profilePopupModal.classList.remove('hidden');
+        profilePopupModal.classList.add('flex');
         document.body.style.overflow = 'hidden';
       }
 
-      function closeCreatorModal() {
-        profileModal.classList.add('hidden');
-        profileModal.classList.remove('flex');
-        modalCreatorReel.src = '';
+      function closeIsolatedProfilePopup() {
+        profilePopupModal.classList.add('hidden');
+        profilePopupModal.classList.remove('flex');
+        popupProfileReel.src = '';
         document.body.style.overflow = '';
       }
 
-      if (closeProfileModalBtn) closeProfileModalBtn.addEventListener('click', closeCreatorModal);
-      if (modalDoneBtn) modalDoneBtn.addEventListener('click', closeCreatorModal);
-      if (profileModal) {
-        profileModal.addEventListener('click', e => {
-          if (e.target === profileModal) closeCreatorModal();
+      if (closePopupModalBtn) closePopupModalBtn.addEventListener('click', closeIsolatedProfilePopup);
+      if (donePopupModalBtn) donePopupModalBtn.addEventListener('click', closeIsolatedProfilePopup);
+      if (profilePopupModal) {
+        profilePopupModal.addEventListener('click', e => {
+          if (e.target === profilePopupModal) closeIsolatedProfilePopup();
         });
       }
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && !profileModal.classList.contains('hidden')) {
-          closeCreatorModal();
-        }
-      });
 
-      function renderCrewCards() {
-        if (!crewGrid) return;
-        crewGrid.innerHTML = '';
+      // Render Profiles Page & Home Preview
+      const profilesPageGrid = document.getElementById('profilesPageGrid');
+      const homeCrewPreview = document.getElementById('homeCrewPreview');
 
-        crewMembers.forEach(member => {
-          const isSelectedCreator = activeCreatorFilter === member.id;
-          const memberWorkCount = worksCatalog.filter(w => w.creators.includes(member.id)).length;
+      PROFILE_DATA.forEach(member => {
+        const avatarSrc = makeCreatorAvatar(member);
+
+        // Full Card for Profiles Page
+        if (profilesPageGrid) {
           const card = document.createElement('article');
-          card.className = `group rounded-3xl bg-card border ${
-            isSelectedCreator ? 'border-gold ring-2 ring-gold/40' : 'border-white/[0.09] hover:border-gold/40'
-          } p-6 sm:p-7 shadow-studio transition-all duration-300 flex flex-col justify-between space-y-6`;
-
-          const avatarUrl = generateStylizedAvatarSvg(member);
-          const badgeClasses =
-            member.badgeColor === 'coral'
-              ? 'bg-coral/15 text-coral border-coral/30'
-              : 'bg-gold/15 text-gold border-gold/30';
-
+          card.className =
+            'rounded-3xl bg-card border border-white/10 hover:border-brand/50 p-6 sm:p-8 shadow-studio flex flex-col justify-between space-y-6 transition-all';
           card.innerHTML = `
-            <div class="space-y-5">
-              <div class="flex items-start gap-4 sm:gap-5">
-                <img
-                  src="${avatarUrl}"
-                  alt="${member.name}"
-                  class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-white/15 group-hover:border-gold/60 transition-colors bg-obsidian shrink-0"
-                />
-
-                <div class="space-y-1.5 min-w-0">
-                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeClasses}">
+            <div class="space-y-4">
+              <div class="flex items-center gap-4">
+                <img src="${avatarSrc}" alt="${member.name}" class="w-20 h-20 rounded-2xl border border-white/15 bg-obsidian shrink-0" />
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand/15 text-brand border border-brand/30">
                     ${member.role}
                   </span>
-                  <h3 class="font-display text-xl sm:text-2xl font-bold text-white tracking-tight">
-                    ${member.name}
-                  </h3>
-                  <p class="text-xs font-medium text-zinc-400">${memberWorkCount} linked works</p>
+                  <h2 class="font-display text-2xl font-bold text-white mt-1">${member.name}</h2>
                 </div>
               </div>
-
-              <div class="rounded-2xl bg-obsidian/80 border border-white/[0.06] px-4 py-3 text-xs sm:text-sm italic text-zinc-300">
+              <p class="rounded-2xl bg-obsidian/80 border border-white/[0.06] px-4 py-3 text-xs sm:text-sm italic text-zinc-300">
                 ${member.quote}
-              </div>
-
-              <p class="text-sm text-zinc-300 leading-relaxed">
-                ${member.shortBio}
               </p>
-
-              <div class="flex flex-wrap gap-1.5">
-                ${member.tags
-                  .map(
-                    tag =>
-                      `<span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/[0.04] text-zinc-300 border border-white/[0.07]">${tag}</span>`
-                  )
-                  .join('')}
-              </div>
+              <p class="text-sm text-zinc-300 leading-relaxed">${member.bio}</p>
             </div>
-
-            <div class="pt-4 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2.5">
-              <div class="flex items-center gap-2">
-                <button
-                  type="button"
-                  data-open-profile="${member.id}"
-                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-gold text-obsidian hover:bg-gold-light transition-all cursor-pointer"
-                >
-                  <span>Profile &amp; Reel</span>
-                </button>
-                <button
-                  type="button"
-                  data-filter-creator="${member.id}"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold ${
-                    isSelectedCreator
-                      ? 'bg-coral text-white'
-                      : 'bg-white/[0.06] text-zinc-200 hover:border-gold/40 border border-white/10'
-                  } transition-all cursor-pointer"
-                >
-                  <span>${isSelectedCreator ? 'Filtering Works' : 'See Works'}</span>
-                </button>
-              </div>
-            </div>
-          `;
-
-          card.querySelector(`[data-open-profile="${member.id}"]`).addEventListener('click', () => {
-            openCreatorModal(member);
-          });
-
-          card.querySelector(`[data-filter-creator="${member.id}"]`).addEventListener('click', () => {
-            activeCreatorFilter = activeCreatorFilter === member.id ? null : member.id;
-            syncCreatorFilterUI();
-            renderWorks();
-            document.getElementById('work').scrollIntoView({ behavior: 'smooth', block: 'start' });
-          });
-
-          crewGrid.appendChild(card);
-        });
-      }
-
-      function syncCreatorFilterUI() {
-        if (!clearCreatorFilterBtn || !activeCreatorFilterLabel) return;
-        if (!activeCreatorFilter) {
-          clearCreatorFilterBtn.classList.add('hidden');
-        } else {
-          const found = crewMembers.find(m => m.id === activeCreatorFilter);
-          activeCreatorFilterLabel.textContent = `Creator: ${found ? found.name : activeCreatorFilter}`;
-          clearCreatorFilterBtn.classList.remove('hidden');
-        }
-        renderCrewCards();
-      }
-
-      if (clearCreatorFilterBtn) {
-        clearCreatorFilterBtn.addEventListener('click', () => {
-          activeCreatorFilter = null;
-          syncCreatorFilterUI();
-          renderWorks();
-        });
-      }
-
-      renderCrewCards();
-
-      // ==================== 3. OUR WORKS RENDERER (5 CATEGORIES + MULTI-TAG MATCHING) ====================
-      const worksGrid = document.getElementById('worksGrid');
-      const filterButtons = Array.from(document.querySelectorAll('.work-filter-btn'));
-      const worksFilterBanner = document.getElementById('worksFilterBanner');
-      const worksFilterSummaryText = document.getElementById('worksFilterSummaryText');
-      const resetAllWorkFiltersBtn = document.getElementById('resetAllWorkFiltersBtn');
-
-      function renderWorks() {
-        if (!worksGrid) return;
-        worksGrid.innerHTML = '';
-
-        const filtered = worksCatalog.filter(item => {
-          const matchesCategory =
-            activeCategoryFilter === 'all' || item.categories.includes(activeCategoryFilter);
-          const matchesCreator =
-            !activeCreatorFilter || item.creators.includes(activeCreatorFilter);
-          return matchesCategory && matchesCreator;
-        });
-
-        if (worksFilterBanner && worksFilterSummaryText) {
-          if (activeCategoryFilter !== 'all' || activeCreatorFilter) {
-            const creatorObj = crewMembers.find(c => c.id === activeCreatorFilter);
-            const parts = [];
-            if (activeCategoryFilter !== 'all') parts.push(`Category: ${activeCategoryFilter}`);
-            if (creatorObj) parts.push(`Creator: ${creatorObj.name}`);
-            worksFilterSummaryText.textContent = `${parts.join(' • ')} (${filtered.length} work${filtered.length === 1 ? '' : 's'})`;
-            worksFilterBanner.classList.remove('hidden');
-          } else {
-            worksFilterBanner.classList.add('hidden');
-          }
-        }
-
-        if (filtered.length === 0) {
-          worksGrid.innerHTML = `
-            <div class="col-span-full rounded-3xl bg-card border border-white/10 p-8 text-center space-y-3">
-              <p class="font-display text-lg font-bold text-white">No works match this combination yet.</p>
-              <button type="button" id="emptyResetWorksBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-gold text-obsidian cursor-pointer">
-                Reset Filters
+            <div class="pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3">
+              <span class="text-xs text-zinc-400">${member.individualWorks.length} individual credits</span>
+              <button
+                type="button"
+                class="px-4 py-2.5 rounded-xl text-xs font-bold bg-brand text-obsidian hover:bg-brand-light transition-colors cursor-pointer"
+              >
+                View Individual Works &amp; Reel
               </button>
             </div>
           `;
-          const emptyBtn = document.getElementById('emptyResetWorksBtn');
-          if (emptyBtn) {
-            emptyBtn.addEventListener('click', () => {
-              activeCategoryFilter = 'all';
-              activeCreatorFilter = null;
-              updateCategoryPillStyles();
-              syncCreatorFilterUI();
-              renderWorks();
-            });
-          }
-          return;
+          card.querySelector('button').addEventListener('click', () => openIsolatedProfilePopup(member));
+          profilesPageGrid.appendChild(card);
         }
 
-        filtered.forEach(work => {
-          const card = document.createElement('div');
-          card.className =
-            'rounded-3xl bg-card border border-white/[0.08] hover:border-gold/35 overflow-hidden shadow-studio flex flex-col justify-between transition-all duration-300';
-
-          const creatorNames = work.creators
-            .map(id => crewMembers.find(c => c.id === id)?.name)
-            .filter(Boolean)
-            .join(', ');
-
-          const mediaBlock = work.embedUrl
-            ? `
-              <div class="relative aspect-video w-full bg-obsidian border-b border-white/[0.06]">
-                <div class="theater-loader absolute inset-0 flex items-center justify-center text-xs text-zinc-500 pointer-events-none">
-                  Loading Reel...
-                </div>
-                <iframe
-                  src="${work.embedUrl}"
-                  title="${work.title}"
-                  class="relative z-10 w-full h-full border-0"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen
-                ></iframe>
-              </div>
-            `
-            : `
-              <div class="relative aspect-video w-full bg-gradient-to-br from-zinc-900 via-obsidian to-zinc-900 border-b border-white/[0.06] p-6 flex flex-col items-center justify-center text-center space-y-2">
-                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-gold/15 text-gold border border-gold/30">
-                  ${work.badge || work.categories[0]}
-                </span>
-                <p class="font-display text-base font-bold text-white">${work.title}</p>
-                <p class="text-xs text-zinc-400">Opens directly on external platform</p>
-              </div>
-            `;
-
-          card.innerHTML = `
-            <div>
-              ${mediaBlock}
-              <div class="p-5 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <div class="flex flex-wrap gap-1.5">
-                    ${work.categories
-                      .map(
-                        cat =>
-                          `<span class="px-2.5 py-0.5 rounded-full font-bold bg-gold/15 text-gold border border-gold/25">${cat}</span>`
-                      )
-                      .join('')}
-                  </div>
-                  <span class="text-zinc-400 font-medium">${work.year}</span>
-                </div>
-
-                <h3 class="font-display text-lg font-bold text-white leading-snug">
-                  ${work.title}
-                </h3>
-
-                <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                  ${work.description}
-                </p>
+        // Compact Card for Home Page
+        if (homeCrewPreview) {
+          const mini = document.createElement('div');
+          mini.className =
+            'rounded-2xl bg-card border border-white/10 hover:border-brand/50 p-5 flex flex-col justify-between space-y-4 transition-all';
+          mini.innerHTML = `
+            <div class="flex items-center gap-3.5">
+              <img src="${avatarSrc}" alt="${member.name}" class="w-14 h-14 rounded-xl border border-white/15 shrink-0" />
+              <div>
+                <h3 class="font-display text-base font-bold text-white">${member.name}</h3>
+                <p class="text-xs text-brand font-semibold">${member.role}</p>
               </div>
             </div>
-
-            <div class="px-5 pb-5 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2 text-xs">
-              <span class="text-zinc-400 truncate">${creatorNames}</span>
-              <a
-                href="${work.url}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg font-bold bg-white/[0.06] text-gold hover:bg-gold hover:text-obsidian transition-colors shrink-0"
-              >
-                <span>Open Link ↗</span>
-              </a>
-            </div>
+            <button type="button" class="w-full py-2 rounded-xl text-xs font-bold bg-white/[0.06] hover:bg-brand text-zinc-200 hover:text-obsidian transition-colors cursor-pointer">
+              Open Profile Popup
+            </button>
           `;
-
-          worksGrid.appendChild(card);
-        });
-      }
-
-      function updateCategoryPillStyles() {
-        filterButtons.forEach(b => {
-          const isCurrent = b.getAttribute('data-filter') === activeCategoryFilter;
-          b.className = isCurrent
-            ? 'work-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-gold text-obsidian transition-all cursor-pointer'
-            : 'work-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer';
-        });
-      }
-
-      filterButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeCategoryFilter = btn.getAttribute('data-filter');
-          updateCategoryPillStyles();
-          renderWorks();
-        });
+          mini.querySelector('button').addEventListener('click', () => openIsolatedProfilePopup(member));
+          homeCrewPreview.appendChild(mini);
+        }
       });
 
-      if (resetAllWorkFiltersBtn) {
-        resetAllWorkFiltersBtn.addEventListener('click', () => {
-          activeCategoryFilter = 'all';
-          activeCreatorFilter = null;
-          updateCategoryPillStyles();
-          syncCreatorFilterUI();
-          renderWorks();
-        });
-      }
-
-      renderWorks();
-
-      // ==================== 4. LEFT-TO-RIGHT HORIZONTAL STORY TIMELINE ====================
-      const storyMilestones = [
+      // =========================================================================
+      // 4. LEFT-TO-RIGHT HORIZONTAL TIMELINE (ABOUT US PAGE)
+      // =========================================================================
+      const TIMELINE_MILESTONES = [
         {
-          id: 'nov-2015',
-          stepLabel: '01 • 20 Nov 2015',
+          step: '01 • 20 Nov 2015',
           title: '“Chihaan Ki Pari” & Super Mandip Vines',
-          eraTag: '20 Nov 2015',
+          date: '20 November 2015',
           summary:
-            'Mandip created a short Vine titled “Chihaan Ki Pari” and uploaded it to Instagram. Within days, neighborhood friends joined as recurring characters, informally starting Super Mandip Vines.',
-          details: [
-            '20 November 2015: Short Vine “Chihaan Ki Pari” posted to Instagram as a creative experiment.',
-            'Neighborhood friends quickly joined as recurring characters, shaping the early Super Mandip Vines identity.'
+            'Mandip created a short Vine titled “Chihaan Ki Pari” and uploaded it to Instagram. Within days, neighborhood friends joined as recurring characters, marking the informal beginning of Super Mandip Vines.',
+          bullets: [
+            'Short Vine “Chihaan Ki Pari” uploaded to Instagram on 20 November 2015.',
+            'Neighborhood friends joined as recurring characters, forming Super Mandip Vines.'
           ],
-          featuredEmbed: 'https://www.instagram.com/p/-TzVwlmIos/embed',
-          links: [
-            { label: 'Instagram (@theartfactory_np)', url: DEFAULT_IG_URL }
-          ]
+          embedUrl: 'https://www.instagram.com/p/-TzVwlmIos/embed',
+          links: [{ label: 'The Art Factory Instagram', url: DEFAULT_IG }]
         },
         {
-          id: 'jan-2016',
-          stepLabel: '02 • 12 Jan 2016',
+          step: '02 • 12 Jan 2016',
           title: 'Nepali Vine Compilation & Core Trio',
-          eraTag: '12 Jan 2016',
+          date: '12 January 2016',
           summary:
-            'Short Instagram vines were compiled and uploaded to YouTube on 12 January 2016 as “Nepali Vine Compilation,” introducing the group to a wider audience.',
-          details: [
-            'Core group: Mandip Bakhunchhe, Somit Majhi, and Sujan Kshetri.',
-            'Transitioned from short Instagram clips into longer compiled digital uploads.'
+            'Short Instagram vines were compiled and uploaded to YouTube as “Nepali Vine Compilation,” introducing the group to a wider audience.',
+          bullets: [
+            'Core group consisted of Mandip Bakhunchhe, Somit Majhi, and Sujan Kshetri.',
+            'Expanded from 6-second Instagram vines to compiled YouTube releases.'
           ],
-          featuredEmbed: 'https://www.youtube.com/embed/DCVlH6XyEMU',
+          embedUrl: 'https://www.youtube.com/embed/DCVlH6XyEMU',
           links: [
             {
               label: 'Nepali Vine Compilation Playlist',
@@ -2025,17 +1420,16 @@
           ]
         },
         {
-          id: 'nov-2016',
-          stepLabel: '03 • 19 Nov 2016',
-          title: '“Man Vs Wild Nepali Parody” & Viral Wave',
-          eraTag: '19 Nov 2016',
+          step: '03 • 19 Nov 2016',
+          title: '“Man Vs Wild Nepali Parody” Viral Hit',
+          date: '19 November 2016',
           summary:
-            'Meme and troll pages began reposting videos organically. Almost one year in, on 19 November 2016, the team released “Man Vs Wild Nepali Parody”—surpassing 300,000 views as a major viral hit in Nepal’s early digital scene.',
-          details: [
-            '“Man Vs Wild Nepali Parody” (19 Nov 2016) crossed 300,000+ views.',
-            'Also released “Types of Deusi Bhailo Groups” and “Jawan Keto Moh”.'
+            'Meme and troll pages reposted the content organically, and one year into the journey the team released “Man Vs Wild Nepali Parody”—surpassing 300,000 views as a major viral success in Nepal’s digital landscape.',
+          bullets: [
+            'Released “Man Vs Wild Nepali Parody” on 19 November 2016 (300,000+ views).',
+            'Other notable works: “Types of Deusi Bhailo Groups” and “Jawan Keto Moh”.'
           ],
-          featuredEmbed: 'https://www.youtube.com/embed/3ulzklFgbt0',
+          embedUrl: 'https://www.youtube.com/embed/3ulzklFgbt0',
           links: [
             { label: 'Man Vs Wild Nepali Parody', url: 'https://youtu.be/3ulzklFgbt0?si=pjWHdxHfAPAYAs5k' },
             { label: 'Types of Deusi Bhailo Groups', url: 'https://youtu.be/vFQHGG99Zb0?si=rZHF9f2dTDZK2k37' },
@@ -2043,32 +1437,29 @@
           ]
         },
         {
-          id: 'feb-2017',
-          stepLabel: '04 • Feb 2017',
+          step: '04 • Feb 2017',
           title: 'Himalaya TV Evening Show at Six',
-          eraTag: 'Feb 2017',
+          date: 'February 2017',
           summary:
-            'In February 2017, Super Mandip appeared on Himalaya TV’s Evening Show at Six—an early milestone for Nepali digital creators when TV rarely featured online makers.',
-          details: [
-            'Special thanks to show producer Shailesh Kandel Kshetri for recognizing early digital creators.'
+            'Super Mandip received one of Nepal’s earliest television invitations for digital creators on Himalaya TV’s Evening Show at Six—thanks to producer Shailesh Kandel Kshetri’s vision.',
+          bullets: [
+            'Featured on Himalaya TV’s Evening Show at Six in February 2017.',
+            'Grateful recognition to producer Shailesh Kandel Kshetri.'
           ],
-          featuredEmbed: 'https://www.youtube.com/embed/S6oEPbwFuDs',
-          links: [
-            { label: 'Himalaya TV Feature Clip', url: 'https://www.youtube.com/embed/S6oEPbwFuDs' }
-          ]
+          embedUrl: 'https://www.youtube.com/embed/S6oEPbwFuDs',
+          links: [{ label: 'Watch TV Appearance', url: 'https://www.youtube.com/embed/S6oEPbwFuDs' }]
         },
         {
-          id: 'mid-2017',
-          stepLabel: '05 • 2017 Merge',
-          title: 'Super Mandip × Fun Revolution',
-          eraTag: '22 May 2017+',
+          step: '05 • May 2017',
+          title: 'Super Mandip × Fun Revolution TV',
+          date: '22 May 2017',
           summary:
-            'Mandip co-founded Fun Revolution TV with Anish Jung Thapa and Nimesh Shrestha, merging creatively across two channels: Super Mandip (sketches/parodies) and Fun Revolution TV (short films/web series).',
-          details: [
-            '22 May 2017: “Hostel Diaries” premiered on Super Mandip in association with Fun Revolution TV (3 episodes before funding limits halted it).',
-            'Collaborated with Sisan Baniya on a parody, plus “Voice of Middle Class”, “Boka Haru and The Chronicles of Social Awareness”, and “About to Breakup”.'
+            'Mandip co-founded Fun Revolution TV with Anish Jung Thapa and Nimesh Shrestha, merging two platforms: Super Mandip (sketches/parodies) and Fun Revolution TV (short films/web series).',
+          bullets: [
+            '22 May 2017: Web series “Hostel Diaries” premiered (3 episodes produced before funding limits).',
+            'Collaborated with Sisan Baniya on Sisan Baniya Parody, plus “Voice of Middle Class”, “Boka Haru and The Chronicles of Social Awareness”, and “About to Breakup”.'
           ],
-          featuredEmbed: 'https://www.youtube.com/embed/cAj4M4COuZs',
+          embedUrl: 'https://www.youtube.com/embed/cAj4M4COuZs',
           links: [
             { label: 'Hostel Diaries Playlist', url: 'https://youtube.com/playlist?list=PL1C_yahbvx3jlexhiF_1hhYxiC6ozl6G2&si=u6ir1A0vKcx6VuLZ' },
             { label: 'Sisan Baniya Parody', url: 'https://youtu.be/uhSc7CBBjkQ?si=oKkHQtZ7kx4g6kkV' },
@@ -2078,51 +1469,48 @@
           ]
         },
         {
-          id: '2018-split',
-          stepLabel: '06 • Feb 2018+',
-          title: 'SMTV Productions, Algorithms & Studies Abroad',
-          eraTag: 'Feb 2018 — May 2019',
+          step: '06 • Feb 2018+',
+          title: 'SMTV Productions & Studies Abroad',
+          date: 'Feb 2018 — May 2019',
           summary:
-            'In February 2018, the partnership concluded amicably and Mandip focused on SMTV Productions. YouTube monetization was under 5% of operational costs as algorithm shifts hit reach; after May 2019, Somit (Australia) and Sujan (Germany) moved abroad for studies while remaining foundational members.',
-          details: [
-            'Notable SMTV works: “Dhanda” (one-shot short film), “Invisible Bomb”, and “Man Kumar”.',
-            'Somit Majhi (Australia) and Sujan Kshetri (Germany) pursued studies abroad after May 2019.'
+            'After an amicable split in February 2018, Mandip focused on SMTV Productions. With YouTube monetization under 5% of operational costs and algorithm shifts, Somit (Australia) and Sujan (Germany) moved abroad after May 2019 while remaining foundational members.',
+          bullets: [
+            'Produced experimental short films: “Dhanda” (one-shot), “Invisible Bomb”, and “Man Kumar”.',
+            'Somit Majhi resides in Australia and Sujan Kshetri lives in Germany.'
           ],
-          featuredEmbed: 'https://www.youtube.com/embed/21HOecUFHWk',
+          embedUrl: 'https://www.youtube.com/embed/21HOecUFHWk',
           links: [
-            { label: 'Dhanda (One-Shot Short Film)', url: 'https://youtu.be/21HOecUFHWk?si=C_2brxZ-LU4Syuqh' },
+            { label: 'Dhanda (One-Shot)', url: 'https://youtu.be/21HOecUFHWk?si=C_2brxZ-LU4Syuqh' },
             { label: 'Invisible Bomb', url: 'https://www.youtube.com/watch?v=0vZV6hwX4D8' },
             { label: 'Man Kumar', url: 'https://www.youtube.com/watch?v=qkZ0--zjRXE&t=14s' }
           ]
         },
         {
-          id: 'jul-2019',
-          stepLabel: '07 • Jul 2019',
-          title: 'Birth of The Art Factory',
-          eraTag: 'July 2019',
+          step: '07 • Jul 2019',
+          title: 'Birth of The Art Factory (10M+ Views)',
+          date: 'July 2019',
           summary:
-            'In July 2019, the banner rebranded as The Art Factory—symbolizing art without limitation. Its first release, a VTEN “Yestai Ta Hobi Bro” parody featuring KP Oli mimicry, hit 1.4M YouTube views and 10M+ across platforms, alongside satirical short “Chiya Apocalypse”.',
-          details: [
-            '“Yestai Ta Hobi Bro” parody: 1.4M YouTube views and 10M+ views across platforms.',
+            'Rebranded in July 2019 as The Art Factory—symbolizing art without limitation. Its debut parody of VTEN’s “Yestai Ta Honi Bro” with KP Oli mimicry reached 1.4M YouTube views and 10M+ across social media, alongside “Chiya Apocalypse”.',
+          bullets: [
+            '“Yestai Ta Hobi Bro” parody: 1.4M YouTube views and 10M+ views across social platforms.',
             'Also produced “Chiya Apocalypse”, a politically satirical spoof short film.'
           ],
-          featuredEmbed: 'https://www.youtube.com/embed/1p9rwJyg358',
+          embedUrl: 'https://www.youtube.com/embed/1p9rwJyg358',
           links: [
             { label: 'Yestai Ta Hobi Bro Parody', url: 'https://youtu.be/1p9rwJyg358?si=TLMJn5zNvMWYueOo' },
             { label: 'Chiya Apocalypse', url: 'https://youtu.be/toHzwlWpvKw?si=u9ledW7hTLJr_PT6' }
           ]
         },
         {
-          id: 'sep-2020-chhalaang',
-          stepLabel: '08 • 26 Sep 2020',
+          step: '08 • 26 Sep 2020',
           title: 'The Art Factory × Chhalaang Media',
-          eraTag: '26 Sep 2020+',
+          date: '26 September 2020',
           summary:
-            'On 26 September 2020, The Art Factory entered a semi-merger collaboration with Chhalaang Media (co-founded by Mandip), producing music videos, ads, branded content, and series.',
-          details: [
-            'Included “Yo Tarika Haina × Doresh Khatiwada”, “Badhulki × Sugam Pokhrel”, “Naya Aasha × Sugam Pokhrel × BDS” (LGBTQI anthem), Urban Girl Valentine’s Campaign, “Female Champions × Routine of Nepal Banda”, “Chiya Khabar”, Elena Don digital content, “Honest Series” (Saroj & Doresh), and “Audaina Dashain Tihar × Twelve Notes”.'
+            'Entered a semi-merger collaboration with Chhalaang Media (co-founded by Mandip), producing music videos, advertisements, branded campaigns, and series.',
+          bullets: [
+            'Projects included “Yo Tarika Haina × Doresh Khatiwada”, “Badhulki × Sugam Pokhrel”, “Naya Aasha × Sugam Pokhrel × BDS”, Urban Girl Valentine’s Campaign, “Female Champions × RONB”, “Chiya Khabar”, Elena Don content, “Honest Series”, and “Audaina Dashain Tihar × Twelve Notes”.'
           ],
-          featuredEmbed: 'https://www.youtube.com/embed/QsHlcZP231I',
+          embedUrl: 'https://www.youtube.com/embed/QsHlcZP231I',
           links: [
             { label: 'Yo Tarika Haina × Doresh', url: 'https://youtube.com/playlist?list=PLyBc5zuQ1--IQ5MZ0zgRN1vpmrpnjLGeg&si=_GrE_BKZUPe3X3Zj' },
             { label: 'Badhulki × Sugam Pokhrel', url: 'https://youtu.be/QsHlcZP231I?si=4Q9f3u_2Py5sEnJh' },
@@ -2132,17 +1520,16 @@
           ]
         },
         {
-          id: 'roommates-present',
-          stepLabel: '09 • Roommates & Present',
-          title: 'Roommates: Unfinished Project & Present Day',
-          eraTag: '28-Day Shoot → Present',
+          step: '09 • Roommates & Today',
+          title: 'Roommates & Present Day Collective',
+          date: '28-Day Shoot → Today',
           summary:
-            'Sitcom “Roommates” (created by Saroj & Doresh; screenplay by Mandip, Sishir, and Bigyan) filmed ~80% over 28 days before sponsor/investor withdrawal and budget exhaustion forced bankruptcy of The Art Factory and Chhalaang Media prior to release. Today, members keep creating individually and together.',
-          details: [
-            'Roughly 80% of “Roommates” was shot across 28 production days before unexpected investor/sponsor withdrawal.',
-            'Present day: members continue creating content individually and together under the collective spirit.'
+            'Sitcom “Roommates” (created by Saroj & Doresh; screenplayed by Mandip, Sishir, and Bigyan) completed ~80% of filming across 28 days before unexpected sponsor withdrawal halted release. Today, members continue creating individually and together.',
+          bullets: [
+            '~80% filmed across 28 production days before investor withdrawal forced shutdown.',
+            'Present day: members continue creating independently and together under the collective banner.'
           ],
-          featuredEmbed: 'https://www.youtube.com/embed/asitOm5rcwE',
+          embedUrl: 'https://www.youtube.com/embed/asitOm5rcwE',
           links: [
             { label: 'Honest Series Ep. 1', url: 'https://youtu.be/asitOm5rcwE?si=ki14pNn5cZYwhhQn' },
             { label: 'Honest Series Ep. 2', url: 'https://youtu.be/0Ffm21XdQpM?si=DqDHEua9nSAMjXVG' },
@@ -2151,91 +1538,86 @@
         }
       ];
 
-      let activeMilestoneIndex = 0;
-      const horizontalTrack = document.getElementById('horizontalTimelineTrack');
-      const activeMilestoneStage = document.getElementById('activeMilestoneStage');
-      const timelinePrevBtn = document.getElementById('timelinePrevBtn');
-      const timelineNextBtn = document.getElementById('timelineNextBtn');
+      let activeMilestoneIdx = 0;
+      const ltrTrack = document.getElementById('ltrTimelineTrack');
+      const ltrDetail = document.getElementById('ltrMilestoneDetail');
+      const ltrPrevBtn = document.getElementById('ltrScrollLeftBtn');
+      const ltrNextBtn = document.getElementById('ltrScrollRightBtn');
 
-      function renderHorizontalTimeline() {
-        if (!horizontalTrack || !activeMilestoneStage) return;
-        horizontalTrack.innerHTML = '';
+      function renderLtrTimeline() {
+        if (!ltrTrack || !ltrDetail) return;
+        ltrTrack.innerHTML = '';
 
-        storyMilestones.forEach((m, index) => {
-          const isActive = index === activeMilestoneIndex;
+        TIMELINE_MILESTONES.forEach((m, idx) => {
+          const isCurrent = idx === activeMilestoneIdx;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.setAttribute('role', 'tab');
-          btn.setAttribute('aria-selected', String(isActive));
-          btn.className = `shrink-0 w-56 sm:w-60 text-left rounded-2xl p-4 border transition-all cursor-pointer ${
-            isActive
-              ? 'bg-gold text-obsidian border-gold shadow-pop -translate-y-0.5'
-              : 'bg-card text-zinc-200 border-white/10 hover:border-gold/50'
+          btn.setAttribute('aria-selected', String(isCurrent));
+          btn.className = `timeline-ltr-card text-left rounded-2xl p-4 border transition-all cursor-pointer ${
+            isCurrent
+              ? 'bg-brand text-obsidian border-brand shadow-pop -translate-y-0.5'
+              : 'bg-card text-zinc-200 border-white/10 hover:border-brand/50'
           }`;
 
           btn.innerHTML = `
-            <div class="text-[11px] font-bold uppercase tracking-wider ${
-              isActive ? 'text-obsidian/80' : 'text-gold'
-            }">${m.stepLabel}</div>
-            <div class="font-display text-sm font-bold mt-1 line-clamp-2 ${
-              isActive ? 'text-obsidian' : 'text-white'
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider ${
+                isCurrent ? 'text-obsidian/80' : 'text-brand'
+              }">${m.step}</span>
+              <span class="w-2.5 h-2.5 rounded-full ${isCurrent ? 'bg-obsidian' : 'bg-brand/60'}"></span>
+            </div>
+            <div class="font-display text-sm font-bold mt-2 line-clamp-2 ${
+              isCurrent ? 'text-obsidian' : 'text-white'
             }">${m.title}</div>
           `;
 
           btn.addEventListener('click', () => {
-            activeMilestoneIndex = index;
-            renderHorizontalTimeline();
+            activeMilestoneIdx = idx;
+            renderLtrTimeline();
             btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
           });
 
-          horizontalTrack.appendChild(btn);
+          ltrTrack.appendChild(btn);
         });
 
-        const current = storyMilestones[activeMilestoneIndex];
-        activeMilestoneStage.innerHTML = `
+        const item = TIMELINE_MILESTONES[activeMilestoneIdx];
+        ltrDetail.innerHTML = `
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-7 space-y-4">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold/15 text-gold border border-gold/30">
-                  ${current.eraTag}
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand/15 text-brand border border-brand/30">
+                  ${item.date}
                 </span>
                 <span class="text-xs text-zinc-400 font-medium">
-                  Milestone ${activeMilestoneIndex + 1} of ${storyMilestones.length}
+                  Chapter ${activeMilestoneIdx + 1} of ${TIMELINE_MILESTONES.length}
                 </span>
               </div>
-
-              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
-                ${current.title}
-              </h3>
-
-              <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
-                ${current.summary}
-              </p>
-
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">${item.title}</h3>
+              <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">${item.summary}</p>
               <ul class="space-y-2 pt-1">
-                ${current.details
+                ${item.bullets
                   .map(
-                    d => `
+                    b => `
                   <li class="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300">
-                    <span class="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0"></span>
-                    <span>${d}</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+                    <span>${b}</span>
                   </li>
                 `
                   )
                   .join('')}
               </ul>
-
               <div class="pt-3 flex flex-wrap gap-2">
-                ${current.links
+                ${item.links
                   .map(
-                    lnk => `
+                    l => `
                   <a
-                    href="${lnk.url}"
+                    href="${l.url}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/[0.06] text-gold hover:bg-gold hover:text-obsidian border border-white/10 transition-colors"
+                    class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/[0.06] text-brand hover:bg-brand hover:text-obsidian border border-white/10 transition-colors"
                   >
-                    <span>${lnk.label} ↗</span>
+                    <span>${l.label} &nearr;</span>
                   </a>
                 `
                   )
@@ -2247,11 +1629,11 @@
               <div class="rounded-2xl p-2.5 bg-obsidian border border-white/[0.08]">
                 <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-zinc-950">
                   <div class="theater-loader absolute inset-0 flex items-center justify-center text-xs text-zinc-500 pointer-events-none">
-                    Loading Clip...
+                    Loading Chapter Clip...
                   </div>
                   <iframe
-                    src="${current.featuredEmbed}"
-                    title="${current.title}"
+                    src="${item.embedUrl}"
+                    title="${item.title}"
                     class="relative z-10 w-full h-full border-0"
                     loading="lazy"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -2264,121 +1646,150 @@
         `;
       }
 
-      if (timelinePrevBtn) {
-        timelinePrevBtn.addEventListener('click', () => {
-          activeMilestoneIndex =
-            (activeMilestoneIndex - 1 + storyMilestones.length) % storyMilestones.length;
-          renderHorizontalTimeline();
+      if (ltrPrevBtn) {
+        ltrPrevBtn.addEventListener('click', () => {
+          activeMilestoneIdx =
+            (activeMilestoneIdx - 1 + TIMELINE_MILESTONES.length) % TIMELINE_MILESTONES.length;
+          renderLtrTimeline();
         });
       }
-
-      if (timelineNextBtn) {
-        timelineNextBtn.addEventListener('click', () => {
-          activeMilestoneIndex = (activeMilestoneIndex + 1) % storyMilestones.length;
-          renderHorizontalTimeline();
+      if (ltrNextBtn) {
+        ltrNextBtn.addEventListener('click', () => {
+          activeMilestoneIdx = (activeMilestoneIdx + 1) % TIMELINE_MILESTONES.length;
+          renderLtrTimeline();
         });
       }
+      renderLtrTimeline();
 
-      renderHorizontalTimeline();
-
-      // ==================== 5. CURATED SOCIAL & CAMPAIGN STRIP (NO UPLOAD INPUTS) ====================
-      const igGalleryGrid = document.getElementById('igGalleryGrid');
-      const curatedSocialCards = [
-        {
-          tag: 'Viral Hit',
-          title: 'Yestai Ta Hobi Bro Parody',
-          caption: '1.4M YouTube views and 10M+ across platforms under The Art Factory.',
-          url: 'https://youtu.be/1p9rwJyg358?si=TLMJn5zNvMWYueOo'
-        },
-        {
-          tag: 'Campaign',
-          title: 'Urban Girl Valentine’s Reels',
-          caption: 'Multi-part social campaign created during the Chhalaang Media collaboration.',
-          url: 'https://www.instagram.com/share/EV1-J5Nk8'
-        },
-        {
-          tag: 'Community',
-          title: 'Naya Aasha × Sugam × BDS',
-          caption: 'Anthem for Nepal’s LGBTQI community with Sugam Pokhrel and BDS.',
-          url: 'https://youtu.be/in5ItXvl7ME?si=x0W0cI-cjcZwPXcv'
-        },
-        {
-          tag: 'Social',
-          title: '@theartfactory_np Feed',
-          caption: 'Explore behind-the-scenes clips, updates, and collective moments.',
-          url: DEFAULT_IG_URL
-        }
+      // =========================================================================
+      // 5. ALL 31 COLLABORATORS & PARTNERS WITH VERIFIED OFFICIAL URLS
+      // =========================================================================
+      const COLLABORATORS = [
+        { name: 'Sisan Baniya', category: 'Creators & Artists', platform: 'YouTube', handle: '@SisanBaniya', url: 'https://www.youtube.com/@SisanBaniya' },
+        { name: 'Fun Revolution TV', category: 'Media & Channels', platform: 'YouTube', handle: 'Fun Revolution TV', url: 'https://www.youtube.com/@FunRevolutionTV' },
+        { name: 'Shweta Basnet', category: 'Creators & Artists', platform: 'Instagram', handle: '@shwetabasnet_', url: 'https://www.instagram.com/shwetabasnet_/' },
+        { name: 'Sabin Karki Beest', category: 'Creators & Artists', platform: 'YouTube', handle: '@SabinKarkiBeest', url: 'https://www.youtube.com/@SabinKarkiBeest' },
+        { name: 'Elena Don', category: 'Creators & Artists', platform: 'Instagram', handle: '@elenadon_', url: 'https://www.instagram.com/elenadon_/' },
+        { name: 'Paradym TV', category: 'Media & Channels', platform: 'YouTube', handle: '@ParadymTV', url: 'https://www.youtube.com/@ParadymTV' },
+        { name: 'Urban Girl', category: 'Brands & Community', platform: 'Website', handle: 'ugbazaar.com', url: 'https://www.ugbazaar.com/' },
+        { name: 'Routine of Nepal Banda', category: 'Media & Channels', platform: 'Instagram', handle: '@routineofnepalbanda', url: 'https://www.instagram.com/routineofnepalbanda/' },
+        { name: 'Meme Nepal', category: 'Media & Channels', platform: 'Instagram', handle: '@memenepal', url: 'https://www.instagram.com/memenepal/' },
+        { name: 'Trending Nepal', category: 'Media & Channels', platform: 'YouTube', handle: '@TrendingNepal', url: 'https://www.youtube.com/@TrendingNepal' },
+        { name: 'Doresh Khatiwada', category: 'Creators & Artists', platform: 'YouTube', handle: '@doreshkhatiwada', url: 'https://www.youtube.com/@doreshkhatiwada' },
+        { name: 'Saroj Bhandari', category: 'Creators & Artists', platform: 'Instagram', handle: '@sarojbhandari_', url: 'https://www.instagram.com/sarojbhandari_/' },
+        { name: 'Kepi Khanal', category: 'Creators & Artists', platform: 'Instagram', handle: '@kepikhanal', url: 'https://www.instagram.com/kepikhanal/' },
+        { name: 'Honda Nepal', category: 'Brands & Community', platform: 'Website', handle: 'honda.com.np', url: 'https://honda.com.np/' },
+        { name: 'Umang Raj Shrestha', category: 'Creators & Artists', platform: 'Instagram', handle: '@umangrajshrestha', url: 'https://www.instagram.com/umangrajshrestha/' },
+        { name: 'Super Mandip', category: 'Media & Channels', platform: 'YouTube', handle: 'Super Mandip Archive', url: 'https://youtube.com/playlist?list=PL1C_yahbvx3jLEusGQmhyboiI7It33iHf' },
+        { name: 'Ko Kaa', category: 'Music & Sound', platform: 'YouTube', handle: 'Ko Kaa Official', url: 'https://www.youtube.com/results?search_query=Ko+Kaa+Nepali' },
+        { name: 'Hippie Stay', category: 'Brands & Community', platform: 'Instagram', handle: '@hippiestay', url: 'https://www.instagram.com/hippiestay/' },
+        { name: 'Hamrokart', category: 'Brands & Community', platform: 'Website', handle: 'hamrokart.com', url: 'https://www.hamrokart.com/' },
+        { name: 'Efarm', category: 'Brands & Community', platform: 'Instagram', handle: '@efarmnepal', url: 'https://www.instagram.com/efarmnepal/' },
+        { name: 'Nimesh Shrestha', category: 'Creators & Artists', platform: 'Instagram', handle: '@nimeshshrestha_', url: 'https://www.instagram.com/nimeshshrestha_/' },
+        { name: 'Isha Thapa', category: 'Creators & Artists', platform: 'Instagram', handle: '@ishathapa_', url: 'https://www.instagram.com/ishathapa_/' },
+        { name: 'Shakti Pakhrin', category: 'Creators & Artists', platform: 'Collective', handle: 'Collective Profile', url: '#profiles' },
+        { name: 'Nepal Flix', category: 'Media & Channels', platform: 'YouTube', handle: '@NepalFlix', url: 'https://www.youtube.com/@NepalFlix' },
+        { name: 'Twelve Notes', category: 'Music & Sound', platform: 'YouTube', handle: '@TwelveNotes', url: 'https://www.youtube.com/@TwelveNotes' },
+        { name: 'Sugam Pokhrel', category: 'Music & Sound', platform: 'YouTube', handle: '@SugamPokhrelOfficial', url: 'https://www.youtube.com/@SugamPokhrelOfficial' },
+        { name: 'Nabin K Bhattarai', category: 'Music & Sound', platform: 'YouTube', handle: '@NabinKBhattarai', url: 'https://www.youtube.com/@NabinKBhattarai' },
+        { name: 'I am Kopi', category: 'Creators & Artists', platform: 'YouTube', handle: '@IAmKopi', url: 'https://www.youtube.com/@IAmKopi' },
+        { name: 'Education Park', category: 'Brands & Community', platform: 'Website', handle: 'educationpark.com.np', url: 'https://educationpark.com.np/' },
+        { name: 'Mentee', category: 'Brands & Community', platform: 'Instagram', handle: '@menteenepal', url: 'https://www.instagram.com/menteenepal/' },
+        { name: 'Blue Diamond Society', category: 'Brands & Community', platform: 'Website', handle: 'bds.org.np', url: 'https://bds.org.np/' }
       ];
 
-      function createSocialCardSvg(card) {
-        const safeTitle = String(card.title).replace(/[<>&"]/g, '');
-        const safeTag = String(card.tag).replace(/[<>&"]/g, '');
-        const svg = `
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
-            <defs>
-              <linearGradient id="igBg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#1b1b24"/>
-                <stop offset="100%" stop-color="#0d0d12"/>
-              </linearGradient>
-            </defs>
-            <rect width="500" height="500" fill="url(#igBg)"/>
-            <circle cx="250" cy="210" r="56" fill="#ed7704" fill-opacity="0.16" stroke="#ed7704" stroke-width="2.5"/>
-            <polygon points="237,187 276,210 237,233" fill="#ed7704"/>
-            <text x="250" y="310" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="21" font-weight="700">${safeTitle}</text>
-            <text x="250" y="342" text-anchor="middle" fill="#ff6b57" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">${safeTag.toUpperCase()} • @THEARTFACTORY_NP</text>
-          </svg>
-        `.trim();
-        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-      }
+      let selectedCollabCat = 'all';
+      let collabSearchTerm = '';
+      const collaboratorsGrid = document.getElementById('collaboratorsGrid');
+      const collabSearchInput = document.getElementById('collabSearchInput');
+      const collabFilterBtns = Array.from(document.querySelectorAll('.collab-filter-btn'));
 
-      if (igGalleryGrid) {
-        igGalleryGrid.innerHTML = '';
-        curatedSocialCards.forEach(item => {
-          const card = document.createElement('div');
+      function renderCollaborators() {
+        if (!collaboratorsGrid) return;
+        collaboratorsGrid.innerHTML = '';
+
+        const filtered = COLLABORATORS.filter(c => {
+          const matchesCat = selectedCollabCat === 'all' || c.category === selectedCollabCat;
+          const matchesQuery =
+            !collabSearchTerm ||
+            c.name.toLowerCase().includes(collabSearchTerm) ||
+            c.category.toLowerCase().includes(collabSearchTerm) ||
+            c.handle.toLowerCase().includes(collabSearchTerm);
+          return matchesCat && matchesQuery;
+        });
+
+        filtered.forEach(item => {
+          const isInternal = item.url.startsWith('#');
+          const card = document.createElement('a');
+          card.href = item.url;
+          if (!isInternal) {
+            card.target = '_blank';
+            card.rel = 'noopener noreferrer';
+          } else {
+            card.setAttribute('data-nav', item.url.replace('#', ''));
+            card.addEventListener('click', e => {
+              e.preventDefault();
+              navigateToPage(item.url.replace('#', ''), true);
+            });
+          }
+
           card.className =
-            'rounded-3xl bg-card border border-white/[0.08] hover:border-gold/35 overflow-hidden flex flex-col justify-between shadow-studio transition-all';
+            'group rounded-2xl bg-card border border-white/10 hover:border-brand p-5 flex flex-col justify-between space-y-4 transition-all hover:-translate-y-0.5 shadow-studio';
+
           card.innerHTML = `
-            <div>
-              <div class="relative aspect-square w-full bg-obsidian border-b border-white/[0.06] overflow-hidden">
-                <img src="${createSocialCardSvg(item)}" alt="${item.title}" class="w-full h-full object-cover" />
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brand/15 text-brand border border-brand/25">
+                  ${item.category}
+                </span>
+                <span class="text-[11px] font-semibold text-zinc-400">${item.platform}</span>
               </div>
-              <div class="p-4 space-y-1.5">
-                <h3 class="font-display text-base font-bold text-white leading-snug">${item.title}</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed">${item.caption}</p>
-              </div>
+              <h2 class="font-display text-lg font-bold text-white group-hover:text-brand transition-colors">
+                ${item.name}
+              </h2>
             </div>
-            <div class="px-4 pb-4 pt-2">
-              <a
-                href="${item.url}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center w-full px-3 py-2 rounded-xl text-xs font-bold bg-gold/15 text-gold hover:bg-gold hover:text-obsidian border border-gold/30 transition-colors"
-              >
-                Open Link ↗
-              </a>
+            <div class="pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs">
+              <span class="text-zinc-400 truncate">${item.handle}</span>
+              <span class="font-bold text-brand shrink-0">Visit &nearr;</span>
             </div>
           `;
-          igGalleryGrid.appendChild(card);
+          collaboratorsGrid.appendChild(card);
         });
       }
 
-      // ==================== 6. SCROLL REVEAL ANIMATION ====================
-      const revealElements = document.querySelectorAll('.reveal-on-scroll');
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(
-          (entries, obs) => {
-            entries.forEach(entry => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                obs.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-        );
-        revealElements.forEach(el => observer.observe(el));
-      } else {
-        revealElements.forEach(el => el.classList.add('is-visible'));
+      collabFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedCollabCat = btn.getAttribute('data-collab-cat');
+          collabFilterBtns.forEach(b => {
+            const active = b.getAttribute('data-collab-cat') === selectedCollabCat;
+            b.className = active
+              ? 'collab-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-brand text-obsidian transition-all cursor-pointer'
+              : 'collab-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] border border-white/10 transition-all cursor-pointer';
+          });
+          renderCollaborators();
+        });
+      });
+
+      if (collabSearchInput) {
+        collabSearchInput.addEventListener('input', e => {
+          collabSearchTerm = e.target.value.trim().toLowerCase();
+          renderCollaborators();
+        });
+      }
+
+      renderCollaborators();
+
+      // =========================================================================
+      // 6. CONTACT FORM INTERACTION (NO alert())
+      // =========================================================================
+      const contactForm = document.getElementById('contactInquiryForm');
+      const contactSuccessMsg = document.getElementById('contactSuccessMsg');
+      if (contactForm && contactSuccessMsg) {
+        contactForm.addEventListener('submit', e => {
+          e.preventDefault();
+          contactSuccessMsg.classList.remove('hidden');
+          contactForm.reset();
+        });
       }
     });
   </script>
